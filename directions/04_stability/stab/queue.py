@@ -28,7 +28,8 @@ import subprocess
 import sys
 import time
 
-HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+from stab import HERE, d, pid_alive
+
 HOST = socket.gethostname()
 
 
@@ -38,15 +39,10 @@ def _jobs(path):
 
 
 def _qdir(path):
-    return os.path.join(HERE, 'queue', os.path.splitext(os.path.basename(path))[0])
+    return d('queue', os.path.splitext(os.path.basename(path))[0])
 
 
-def _alive(pid):
-    try:
-        os.kill(pid, 0)
-        return True
-    except OSError:
-        return False
+_alive = pid_alive
 
 
 def _try_lock(lock):
@@ -81,7 +77,7 @@ def _cmd(line):
 
 def worker(path, wid):
     q = _qdir(path)
-    logs = os.path.join(HERE, 'logs', os.path.basename(q))
+    logs = d('logs', os.path.basename(q))
     os.makedirs(logs, exist_ok=True)
     while True:
         jobs = _jobs(path)
@@ -128,6 +124,7 @@ def status(path):
 
 
 def main():
+    sys.path.insert(0, HERE)
     cmd, path = sys.argv[1], sys.argv[2]
     P = int(sys.argv[sys.argv.index('-P') + 1]) if '-P' in sys.argv else 1
     if cmd == 'status':

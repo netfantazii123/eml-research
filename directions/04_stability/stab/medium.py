@@ -46,7 +46,7 @@ from medium_tasks import oracle as O, pools                         # noqa: E402
 from medium_tasks.game import _score_population, score_tree         # noqa: E402
 from medium_tasks.run import DATA_EPISODES, MAX_GROUPS, subsample_groups  # noqa: E402
 from medium_tasks.tasks import TASKS, play                          # noqa: E402
-from stab import ga                                                 # noqa: E402
+from stab import d as sdir, file_lock, ga                                                 # noqa: E402
 
 TEST500 = list(range(60_000, 60_500))
 VAL_GAMES = 16
@@ -71,13 +71,11 @@ class MediumProblem:
 
 def data_tree(task_name, basis_name, seed):
     """DATA-phase formula for this seed, as medium_tasks/run.py computes it."""
-    path = os.path.join(HERE, 'cache', f'{task_name}_{basis_name}_s{seed}.json')
+    path = sdir('cache', f'{task_name}_{basis_name}_s{seed}.json')
     F = len(TASKS[task_name].feature_names)
     basis = make_basis(basis_name, F, max_depth=6)
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    import fcntl
-    with open(path + '.lock', 'w') as lk:
-        fcntl.flock(lk, fcntl.LOCK_EX)      # one worker fits, the others wait
+    with file_lock(path + '.lock'):      # one worker fits, the others wait
         if os.path.exists(path):
             d = read_json(path)
             return Node.from_dict(d['tree'], basis), d['fit_sec']
@@ -122,11 +120,11 @@ def main(argv=None):
     gs = a.seed if a.game_seed is None else a.game_seed
     name = tag(a.seed, gs)
     rel = os.path.join(a.task, a.start, a.variant, name + '.json')
-    out = os.path.join(HERE, 'results', rel)
+    out = sdir('results', rel)
     if os.path.exists(out):
         print('done already', out)
         return
-    ckpt = os.path.join(HERE, 'ckpt', rel)
+    ckpt = sdir('ckpt', rel)
     os.makedirs(os.path.dirname(ckpt), exist_ok=True)
     task = TASKS[a.task]()
     F = len(task.feature_names)

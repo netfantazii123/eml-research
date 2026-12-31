@@ -27,8 +27,10 @@ ORDER = ['base', 'base_full', 'isl2', 'isl4', 'isl4_iso', 'rst2', 'rst4',
 
 def load():
     d = collections.defaultdict(dict)
-    for f in glob.glob(os.path.join(HERE, 'results', '*', '*', '*', 'seed_*.json')):
+    for f in glob.glob(os.path.join(HERE, 'results*', '*', '*', '*', 'seed_*.json')):
         r = json.load(open(f))
+        if r['task'].startswith('tetris'):
+            r['task'] += ' (PC)' if r.get('site') == 'pc' else ' (облако, сверка)'
         d[(r['task'], r['start'], r['variant'])][(r['seed'], r.get('game_seed', r['seed']))] = r
     return d
 

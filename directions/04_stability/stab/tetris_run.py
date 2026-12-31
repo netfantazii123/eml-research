@@ -51,7 +51,7 @@ from dataset_collector import load_dataset, compute_sample_weights  # noqa: E402
 from emlcore import FitnessCache, Node                               # noqa: E402
 from emlcore.checkpoint import (atomic_write_json, read_json,        # noqa: E402
                                 python_rng_state, set_python_rng_state)
-from stab import ga                                                  # noqa: E402
+from stab import SITE, d, file_lock, ga                                                  # noqa: E402
 from stab.ga import _np_legacy_set, _np_legacy_state                 # noqa: E402
 
 TEST500 = list(range(7000, 7500))          # disjoint from TRAIN/VAL/TEST pools
@@ -92,22 +92,20 @@ def main(argv=None):
     env = config.TETRIS_ENV
     name = f'seed_{a.seed}'
     rel = os.path.join(f'tetris_{env}', a.start, a.variant, name + '.json')
-    out = os.path.join(HERE, 'results', rel)
+    out = d('results', rel)
     if os.path.exists(out):
         print('done already', out)
         return
-    ckdir = os.path.join(HERE, 'ckpt', os.path.dirname(rel))
+    ckdir = d('ckpt', os.path.dirname(rel))
     os.makedirs(ckdir, exist_ok=True)
-    cpath = os.path.join(HERE, 'cache', f'tetris_{env}_{a.start}_s{a.seed}.json')
+    cpath = d('cache', f'tetris_{env}_{a.start}_s{a.seed}.json')
     os.makedirs(os.path.dirname(cpath), exist_ok=True)
     basis_name = 'eml' if a.start == 'nooracle' else a.start
     basis = ED.make_basis(basis_name)
     V = ga.for_game(a.variant, config.EML_INGAME_GAMES, config.EML_JOINT_PATIENCE)
     t0 = time.time()
 
-    import fcntl
-    lk = open(cpath + '.lock', 'w')
-    fcntl.flock(lk, fcntl.LOCK_EX)
+    lk = file_lock(cpath + '.lock').__enter__()
     if not os.path.exists(cpath):
         random.seed(a.seed)
         if a.start == 'nooracle':
@@ -133,7 +131,7 @@ def main(argv=None):
             ED.evolve_ingame = capture
             features, logits, groups = load_dataset(a.dataset)
             weights = compute_sample_weights(logits, groups)
-            dck = os.path.join(HERE, 'ckpt', f'tetris_{env}', a.start, f'data_s{a.seed}')
+            dck = d('ckpt', f'tetris_{env}', a.start, f'data_s{a.seed}')
             try:
                 ED.distill(features, logits, weights, groups=groups,
                            depth_penalty_name='medium',
@@ -144,7 +142,7 @@ def main(argv=None):
                            resume=dck if os.path.isdir(dck) else None)
             except _Captured:
                 pass
-    lk.close()
+    lk.__exit__()
     c = read_json(cpath)
     seed_tree = Node.from_dict(c['tree'], basis) if c['tree'] else None
     set_python_rng_state(c['py_rng'])
@@ -164,7 +162,7 @@ def main(argv=None):
                                                  a.test_games), mp)
     t500 = ED.score_episodes(tree, TEST500, mp)
     m = ED.static_metrics(tree)
-    row = {'task': f'tetris_{env}', 'start': a.start, 'variant': a.variant,
+    row = {'task': f'tetris_{env}', 'site': SITE or 'cloud', 'start': a.start, 'variant': a.variant,
            'variant_params': dict(V), 'seed': a.seed,
            'test': test['avg_lines'], 'test_std': test['std_lines'],
            'test_per_episode': [int(x) for x in test['lines']],
