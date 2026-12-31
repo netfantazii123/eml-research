@@ -1,0 +1,381 @@
+{
+ "task": "highway",
+ "method": "sym_eml",
+ "seed": 9,
+ "variant": "sym_eml",
+ "games_mult": 1,
+ "pop_mult": 1,
+ "gen_mult": 1,
+ "uses_oracle": false,
+ "spec": {
+  "population": 60,
+  "generations": 40,
+  "elitism": 6,
+  "games": 4,
+  "val_games": 16,
+  "patience": 15,
+  "max_depth": 6,
+  "intensity_floor": 0.15,
+  "intensity_span": 0.8,
+  "breed": {
+   "p_mutate": 0.45,
+   "p_cross": 0.75,
+   "p_cross_mutate": 0.3,
+   "tournament_k": 5
+  },
+  "init": "seed_population",
+  "schedule": 40
+ },
+ "best_val": 415.8125,
+ "metric_name": "steps",
+ "test_metric": 363.46,
+ "test_std": 158.50516118552412,
+ "test_per_episode": [
+  317.0,
+  244.0,
+  565.0,
+  301.0,
+  263.0,
+  327.0,
+  677.0,
+  509.0,
+  442.0,
+  76.0,
+  276.0,
+  240.0,
+  277.0,
+  586.0,
+  332.0,
+  509.0,
+  410.0,
+  613.0,
+  309.0,
+  170.0,
+  312.0,
+  293.0,
+  129.0,
+  197.0,
+  401.0,
+  308.0,
+  196.0,
+  79.0,
+  600.0,
+  432.0,
+  310.0,
+  624.0,
+  449.0,
+  137.0,
+  563.0,
+  344.0,
+  563.0,
+  153.0,
+  480.0,
+  511.0,
+  484.0,
+  347.0,
+  258.0,
+  84.0,
+  360.0,
+  426.0,
+  424.0,
+  455.0,
+  588.0,
+  223.0
+ ],
+ "pct_of_oracle": 89.33984399771704,
+ "oracle_metric": 397.08,
+ "random_metric": 81.7,
+ "n_test": 50,
+ "formula": "eml(gap, eml(eml(edge, gap), move))",
+ "size": 7,
+ "depth": 3,
+ "nvars": 3,
+ "transcendental": 6,
+ "static": {
+  "nodes": 7,
+  "depth": 3,
+  "n_ops": 3,
+  "ops": {
+   "eml": 3
+  },
+  "n_leaves": 4,
+  "n_const": 0,
+  "n_vars_unique": 3,
+  "n_exp": 3,
+  "n_log": 3,
+  "n_transcendental": 6,
+  "n_eml": 3,
+  "n_arith": 15,
+  "est_code_bytes": 108,
+  "est_stack_floats": 4,
+  "est_stack_bytes": 16
+ },
+ "policy": {
+  "tree": {
+   "kind": "op",
+   "op": "eml",
+   "children": [
+    {
+     "kind": "var",
+     "var_idx": 0
+    },
+    {
+     "kind": "op",
+     "op": "eml",
+     "children": [
+      {
+       "kind": "op",
+       "op": "eml",
+       "children": [
+        {
+         "kind": "var",
+         "var_idx": 4
+        },
+        {
+         "kind": "var",
+         "var_idx": 0
+        }
+       ]
+      },
+      {
+       "kind": "var",
+       "var_idx": 5
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "env_steps_search": 755581,
+ "search_sec": 30.19016671180725,
+ "generations_run": 17,
+ "stop_reason": "plateau_15",
+ "history": [
+  {
+   "gen": 0,
+   "train_best": 243.75,
+   "train_median": 79.0,
+   "val": 230.9375,
+   "steps": 25185,
+   "wall": 1.15
+  },
+  {
+   "gen": 1,
+   "train_best": 370.25,
+   "train_median": 69.25,
+   "val": 415.8125,
+   "steps": 54093,
+   "wall": 2.86
+  },
+  {
+   "gen": 2,
+   "train_best": 376.25,
+   "train_median": 86.625,
+   "val": 303.75,
+   "steps": 90308,
+   "wall": 4.44
+  },
+  {
+   "gen": 3,
+   "train_best": 360.5,
+   "train_median": 152.0,
+   "val": 337.75,
+   "steps": 136109,
+   "wall": 5.93
+  },
+  {
+   "gen": 4,
+   "train_best": 251.5,
+   "train_median": 161.125,
+   "val": 298.625,
+   "steps": 173851,
+   "wall": 7.27
+  },
+  {
+   "gen": 5,
+   "train_best": 298.5,
+   "train_median": 216.25,
+   "val": 345.0625,
+   "steps": 217979,
+   "wall": 8.89
+  },
+  {
+   "gen": 6,
+   "train_best": 385.0,
+   "train_median": 207.75,
+   "val": 310.9375,
+   "steps": 269485,
+   "wall": 10.79
+  },
+  {
+   "gen": 7,
+   "train_best": 326.0,
+   "train_median": 204.5,
+   "val": 395.4375,
+   "steps": 318822,
+   "wall": 12.89
+  },
+  {
+   "gen": 8,
+   "train_best": 428.25,
+   "train_median": 343.25,
+   "val": 301.3125,
+   "steps": 384427,
+   "wall": 15.13
+  },
+  {
+   "gen": 9,
+   "train_best": 160.0,
+   "train_median": 144.25,
+   "val": 219.9375,
+   "steps": 416772,
+   "wall": 16.34
+  },
+  {
+   "gen": 10,
+   "train_best": 413.5,
+   "train_median": 205.625,
+   "val": 298.875,
+   "steps": 469173,
+   "wall": 17.64
+  },
+  {
+   "gen": 11,
+   "train_best": 328.75,
+   "train_median": 174.125,
+   "val": 181.4375,
+   "steps": 509284,
+   "wall": 19.5
+  },
+  {
+   "gen": 12,
+   "train_best": 309.25,
+   "train_median": 192.5,
+   "val": 265.4375,
+   "steps": 553822,
+   "wall": 20.83
+  },
+  {
+   "gen": 13,
+   "train_best": 337.75,
+   "train_median": 211.5,
+   "val": 265.4375,
+   "steps": 599636,
+   "wall": 22.38
+  },
+  {
+   "gen": 14,
+   "train_best": 320.5,
+   "train_median": 228.75,
+   "val": 347.125,
+   "steps": 647502,
+   "wall": 25.21
+  },
+  {
+   "gen": 15,
+   "train_best": 429.75,
+   "train_median": 289.25,
+   "val": 299.125,
+   "steps": 699287,
+   "wall": 28.21
+  },
+  {
+   "gen": 16,
+   "train_best": 476.5,
+   "train_median": 261.75,
+   "val": 352.75,
+   "steps": 755581,
+   "wall": 30.19
+  }
+ ],
+ "best_history": [
+  {
+   "gen": 0,
+   "steps": 25185,
+   "val": 230.9375,
+   "val_metric": 230.9375,
+   "policy": {
+    "tree": {
+     "kind": "op",
+     "op": "eml",
+     "children": [
+      {
+       "kind": "var",
+       "var_idx": 5
+      },
+      {
+       "kind": "op",
+       "op": "eml",
+       "children": [
+        {
+         "kind": "op",
+         "op": "eml",
+         "children": [
+          {
+           "kind": "var",
+           "var_idx": 1
+          },
+          {
+           "kind": "var",
+           "var_idx": 0
+          }
+         ]
+        },
+        {
+         "kind": "const",
+         "value": -1.6437345431180468
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "gen": 1,
+   "steps": 54093,
+   "val": 415.8125,
+   "val_metric": 415.8125,
+   "policy": {
+    "tree": {
+     "kind": "op",
+     "op": "eml",
+     "children": [
+      {
+       "kind": "var",
+       "var_idx": 0
+      },
+      {
+       "kind": "op",
+       "op": "eml",
+       "children": [
+        {
+         "kind": "op",
+         "op": "eml",
+         "children": [
+          {
+           "kind": "var",
+           "var_idx": 4
+          },
+          {
+           "kind": "var",
+           "var_idx": 0
+          }
+         ]
+        },
+        {
+         "kind": "var",
+         "var_idx": 5
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "host": "vm",
+ "git": "d3eebb6",
+ "finished_at": "2026-12-31T21:30:26+0000",
+ "last_session_sec": 30.4310302734375
+}
