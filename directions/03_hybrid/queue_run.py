@@ -117,6 +117,9 @@ def main(argv=None):
     p.add_argument('--status', action='store_true')
     p.add_argument('--on-done', default=None)
     p.add_argument('--python', default=sys.executable)
+    p.add_argument('--cap', action='append', default=[],
+                   help='PREFIX=N: at most N running jobs whose id starts with '
+                        'PREFIX (e.g. flappy=2 keeps slots for the short jobs)')
     a = p.parse_args(argv)
     os.makedirs(LOGS, exist_ok=True)
     only = a.only.split(',') if a.only else None
@@ -153,8 +156,15 @@ def main(argv=None):
                     job['fails'] = job.get('fails', 0) + 1
                     if job['fails'] < 3:
                         pending.append(job)
+        caps = dict((c.split('=')[0], int(c.split('=')[1])) for c in a.cap)
+        skipped = []
         while len(running) < a.P and pending:
             job = pending.pop(0)
+            full = [pre for pre, n in caps.items() if job['id'].startswith(pre)
+                    and sum(j['id'].startswith(pre) for j, _ in running) >= n]
+            if full:
+                skipped.append(job)
+                continue
             if J.is_done(job) or not claim(job):
                 continue
             log = open(os.path.join(LOGS, job['id'] + '.log'), 'a')
@@ -165,6 +175,7 @@ def main(argv=None):
                                     stdout=log, stderr=subprocess.STDOUT, env=env)
             running.append((job, proc))
             print(f'{time.strftime("%H:%M:%S")} start  {job["id"]}', flush=True)
+        pending = skipped + pending
         touch_locks(running)
         time.sleep(5)
     print('queue empty', flush=True)
