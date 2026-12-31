@@ -203,7 +203,7 @@ def pool_slice(pool, n, offset=0):
 
 
 def run_search(adapter, method, seed, *, ckpt_dir, pop_mult=1, gen_mult=1,
-               verbose=True, stop_after_gen=None):
+               games_mult=1, verbose=True, stop_after_gen=None):
     """Returns (best policy, searcher, info). stop_after_gen: test hook that
     exits the process right after that generation's checkpoint."""
     spec = dict(adapter.spec)
@@ -211,6 +211,7 @@ def run_search(adapter, method, seed, *, ckpt_dir, pop_mult=1, gen_mult=1,
     spec['elitism'] = int(spec['elitism'] * pop_mult)
     spec['schedule'] = spec['generations'] = int(spec['generations'] * gen_mult)
     spec['patience'] = int(spec['patience'] * gen_mult)
+    spec['games'] = int(round(spec['games'] * games_mult))
     S = make_searcher(method, adapter, spec)
 
     st = load_state(ckpt_dir)

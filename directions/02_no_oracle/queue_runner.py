@@ -34,7 +34,8 @@ def parse(line):
         return None
     d = dict(zip(a[::2], a[1::2]))
     return a, (d['--task'], d['--method'], int(d['--seed']),
-               float(d.get('--pop-mult', 1)), float(d.get('--gen-mult', 1)))
+               float(d.get('--pop-mult', 1)), float(d.get('--gen-mult', 1)),
+               float(d.get('--games-mult', 1)))
 
 
 def _alive(pid):
@@ -94,8 +95,8 @@ def main():
             if os.path.exists(lock):
                 os.remove(lock)
         while pending and len(running) < a.P:
-            args, (task, method, seed, pm, gm) = pending.pop(0)
-            res, ckpt = paths(task, method, seed, pm, gm, a.root)
+            args, (task, method, seed, pm, gm, km) = pending.pop(0)
+            res, ckpt = paths(task, method, seed, pm, gm, a.root, km)
             if os.path.exists(res):
                 continue
             lock = ckpt.rstrip('/') + '.lock'

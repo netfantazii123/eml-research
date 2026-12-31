@@ -26,14 +26,14 @@ from adapters import TASKS, make_adapter          # noqa: E402
 from engine import METHODS, run_search            # noqa: E402
 
 
-def variant(method, pm, gm):
-    if pm == 1 and gm == 1:
+def variant(method, pm, gm, km=1):
+    if pm == 1 and gm == 1 and km == 1:
         return method
-    return f'{method}_p{pm:g}g{gm:g}'
+    return f'{method}_p{pm:g}g{gm:g}' + (f'k{km:g}' if km != 1 else '')
 
 
-def paths(task, method, seed, pm=1, gm=1, root=HERE):
-    v = variant(method, pm, gm)
+def paths(task, method, seed, pm=1, gm=1, root=HERE, km=1):
+    v = variant(method, pm, gm, km)
     return (os.path.join(root, 'results', task, v, f'seed_{seed}.json'),
             os.path.join(root, 'ckpt', task, v, f'seed_{seed}'))
 
@@ -63,12 +63,15 @@ def main(argv=None):
     p.add_argument('--seed', type=int, required=True)
     p.add_argument('--pop-mult', type=float, default=1)
     p.add_argument('--gen-mult', type=float, default=1)
+    p.add_argument('--games-mult', type=float, default=1,
+                   help='TRAIN games per evaluation multiplier')
     p.add_argument('--root', default=HERE, help='where results/ and ckpt/ live')
     p.add_argument('--quiet', action='store_true')
     p.add_argument('--stop-after-gen', type=int, default=None, help=argparse.SUPPRESS)
     a = p.parse_args(argv)
 
-    res_path, ckpt = paths(a.task, a.method, a.seed, a.pop_mult, a.gen_mult, a.root)
+    res_path, ckpt = paths(a.task, a.method, a.seed, a.pop_mult, a.gen_mult, a.root,
+                           a.games_mult)
     if os.path.exists(res_path):
         print(f'{res_path} exists, skipping')
         return 0
@@ -76,11 +79,13 @@ def main(argv=None):
     t0 = time.time()
     best, S, info = run_search(ad, a.method, a.seed, ckpt_dir=ckpt,
                                pop_mult=a.pop_mult, gen_mult=a.gen_mult,
+                               games_mult=a.games_mult,
                                verbose=not a.quiet, stop_after_gen=a.stop_after_gen)
     c = info['counters']
     test = ad.test(best)
     out = {'task': a.task, 'method': a.method, 'seed': a.seed,
-           'variant': variant(a.method, a.pop_mult, a.gen_mult),
+           'variant': variant(a.method, a.pop_mult, a.gen_mult, a.games_mult),
+           'games_mult': a.games_mult,
            'pop_mult': a.pop_mult, 'gen_mult': a.gen_mult,
            'uses_oracle': False, 'spec': info['spec'],
            'best_val': c['best_val'], **test, **S.describe(best),
