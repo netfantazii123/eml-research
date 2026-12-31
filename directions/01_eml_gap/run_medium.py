@@ -36,6 +36,9 @@ from medium_tasks.run import (DATA_EPISODES, MAX_GROUPS, fidelity,   # noqa: E40
                               subsample_groups, _Tree)
 from medium_tasks.tasks import TASKS, play                          # noqa: E402
 from gap_game import game_phase_ext, atomic_write_json              # noqa: E402
+import variants_ops                                                 # noqa: E402
+from distill_compare.students import GAFormulaStudent               # noqa: E402
+variants_ops.register()
 
 RESULTS = os.path.join(HERE, 'results', 'medium')
 CKPT = os.path.join(HERE, 'ckpt', 'medium')
@@ -59,6 +62,14 @@ VARIANTS = {
                               mixed={'lam': 0.5, 'anneal': 0.5}),
     'eml_const_mixed':   dict(basis='eml', oracle=True, const=CONST,
                               mixed={'lam': 0.5, 'anneal': 0.5}),
+    # stage 2: where does EML lose? (diagnostic operators, deeper trees)
+    'emlodd':            dict(basis='eml_odd', oracle=True),
+    'nooracle_emlodd':   dict(basis='eml_odd', oracle=False),
+    'emlodd_const_mixed': dict(basis='eml_odd', oracle=True, const=CONST,
+                               mixed={'lam': 0.5, 'anneal': 0.5}),
+    'eml_d8_const_mixed': dict(basis='eml', oracle=True, depth=8, const=CONST,
+                               mixed={'lam': 0.5, 'anneal': 0.5}),
+    'nooracle_eml_d8':   dict(basis='eml', oracle=False, depth=8),
 }
 
 
@@ -76,7 +87,7 @@ def tree_diag(tree, X):
     sat = []
     with np.errstate(all='ignore'):
         for n in nodes:
-            if n.kind == 'op' and n.op.name in ('eml', 'exp'):
+            if n.kind == 'op' and n.op.name in ('eml', 'exp', 'eml_odd', 'eml_slog'):
                 a = n.children[0].evaluate_batch(X)
                 sat.append(float(np.mean(np.abs(a) >= 10.0)))
     with np.errstate(all='ignore'):
@@ -110,11 +121,13 @@ def run(variant, task_name, seed, verbose=False):
     depth = spec.get('depth', 6)
     seed_tree, data_sec = None, 0.0
     if spec['oracle']:
-        name = 'eml_data' if spec['basis'] == 'eml' else 'classic_gp'
+        name = {'eml': 'eml_data', 'classic': 'classic_gp'}.get(spec['basis'])
         random.seed(seed)
         np.random.seed(seed)
         td = time.time()
-        s = make_student(name, seed=seed, max_depth=depth).fit(
+        st = (make_student(name, seed=seed, max_depth=depth) if name else
+              GAFormulaStudent(spec['basis'], seed=seed, max_depth=depth))
+        s = st.fit(
             data['X'], data['T'], kind='rank', groups=data['groups'])
         data_sec = time.time() - td
         seed_tree = s.regs[0].tree
