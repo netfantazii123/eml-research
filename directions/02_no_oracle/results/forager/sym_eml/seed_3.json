@@ -1,0 +1,1653 @@
+{
+ "task": "forager",
+ "method": "sym_eml",
+ "seed": 3,
+ "variant": "sym_eml",
+ "games_mult": 1,
+ "pop_mult": 1,
+ "gen_mult": 1,
+ "uses_oracle": false,
+ "spec": {
+  "population": 60,
+  "generations": 40,
+  "elitism": 6,
+  "games": 4,
+  "val_games": 16,
+  "patience": 15,
+  "max_depth": 6,
+  "intensity_floor": 0.15,
+  "intensity_span": 0.8,
+  "breed": {
+   "p_mutate": 0.45,
+   "p_cross": 0.75,
+   "p_cross_mutate": 0.3,
+   "tournament_k": 5
+  },
+  "init": "seed_population",
+  "schedule": 40
+ },
+ "best_val": 21.3125,
+ "metric_name": "food",
+ "test_metric": 23.58,
+ "test_std": 17.389992430553093,
+ "test_per_episode": [
+  1.0,
+  12.0,
+  8.0,
+  14.0,
+  13.0,
+  45.0,
+  1.0,
+  24.0,
+  12.0,
+  36.0,
+  0.0,
+  65.0,
+  34.0,
+  35.0,
+  33.0,
+  4.0,
+  43.0,
+  21.0,
+  3.0,
+  6.0,
+  30.0,
+  22.0,
+  65.0,
+  20.0,
+  1.0,
+  2.0,
+  3.0,
+  43.0,
+  30.0,
+  17.0,
+  27.0,
+  24.0,
+  10.0,
+  7.0,
+  51.0,
+  16.0,
+  8.0,
+  24.0,
+  13.0,
+  38.0,
+  27.0,
+  45.0,
+  1.0,
+  46.0,
+  25.0,
+  42.0,
+  32.0,
+  48.0,
+  12.0,
+  40.0
+ ],
+ "pct_of_oracle": 17.820279295689126,
+ "oracle_metric": 131.86,
+ "random_metric": 0.1,
+ "n_test": 50,
+ "formula": "eml(eml(eml(pred_dy, eml(eml(pred_dy, eml(pred_dy, food1)), eml(food2, eml(food2, pred)))), food1), eml(eml(eml(eml(wall, pred_dy), food_dy), pred_dy), 0.309))",
+ "size": 25,
+ "depth": 6,
+ "nvars": 6,
+ "transcendental": 24,
+ "static": {
+  "nodes": 25,
+  "depth": 6,
+  "n_ops": 12,
+  "ops": {
+   "eml": 12
+  },
+  "n_leaves": 13,
+  "n_const": 1,
+  "n_vars_unique": 6,
+  "n_exp": 12,
+  "n_log": 12,
+  "n_transcendental": 24,
+  "n_eml": 12,
+  "n_arith": 60,
+  "est_code_bytes": 436,
+  "est_stack_floats": 7,
+  "est_stack_bytes": 28
+ },
+ "policy": {
+  "tree": {
+   "kind": "op",
+   "op": "eml",
+   "children": [
+    {
+     "kind": "op",
+     "op": "eml",
+     "children": [
+      {
+       "kind": "op",
+       "op": "eml",
+       "children": [
+        {
+         "kind": "var",
+         "var_idx": 4
+        },
+        {
+         "kind": "op",
+         "op": "eml",
+         "children": [
+          {
+           "kind": "op",
+           "op": "eml",
+           "children": [
+            {
+             "kind": "var",
+             "var_idx": 4
+            },
+            {
+             "kind": "op",
+             "op": "eml",
+             "children": [
+              {
+               "kind": "var",
+               "var_idx": 4
+              },
+              {
+               "kind": "var",
+               "var_idx": 0
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "kind": "op",
+           "op": "eml",
+           "children": [
+            {
+             "kind": "var",
+             "var_idx": 1
+            },
+            {
+             "kind": "op",
+             "op": "eml",
+             "children": [
+              {
+               "kind": "var",
+               "var_idx": 1
+              },
+              {
+               "kind": "var",
+               "var_idx": 2
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "kind": "var",
+       "var_idx": 0
+      }
+     ]
+    },
+    {
+     "kind": "op",
+     "op": "eml",
+     "children": [
+      {
+       "kind": "op",
+       "op": "eml",
+       "children": [
+        {
+         "kind": "op",
+         "op": "eml",
+         "children": [
+          {
+           "kind": "op",
+           "op": "eml",
+           "children": [
+            {
+             "kind": "var",
+             "var_idx": 5
+            },
+            {
+             "kind": "var",
+             "var_idx": 4
+            }
+           ]
+          },
+          {
+           "kind": "var",
+           "var_idx": 7
+          }
+         ]
+        },
+        {
+         "kind": "var",
+         "var_idx": 4
+        }
+       ]
+      },
+      {
+       "kind": "const",
+       "value": 0.3087438927086277
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "env_steps_search": 1445821,
+ "search_sec": 298.96600365638733,
+ "generations_run": 40,
+ "stop_reason": "generations",
+ "history": [
+  {
+   "gen": 0,
+   "train_best": 1.75,
+   "train_median": 0.0,
+   "val": 2.4375,
+   "steps": 12424,
+   "wall": 0.95
+  },
+  {
+   "gen": 1,
+   "train_best": 5.75,
+   "train_median": 0.25,
+   "val": 7.0,
+   "steps": 33681,
+   "wall": 14.92
+  },
+  {
+   "gen": 2,
+   "train_best": 7.0,
+   "train_median": 0.5,
+   "val": 7.0625,
+   "steps": 52305,
+   "wall": 25.12
+  },
+  {
+   "gen": 3,
+   "train_best": 12.75,
+   "train_median": 0.75,
+   "val": 7.0625,
+   "steps": 71779,
+   "wall": 35.01
+  },
+  {
+   "gen": 4,
+   "train_best": 12.25,
+   "train_median": 0.5,
+   "val": 7.0,
+   "steps": 94614,
+   "wall": 47.03
+  },
+  {
+   "gen": 5,
+   "train_best": 13.5,
+   "train_median": 3.25,
+   "val": 6.3125,
+   "steps": 121085,
+   "wall": 55.6
+  },
+  {
+   "gen": 6,
+   "train_best": 11.5,
+   "train_median": 5.5,
+   "val": 6.3125,
+   "steps": 141768,
+   "wall": 70.06
+  },
+  {
+   "gen": 7,
+   "train_best": 17.5,
+   "train_median": 0.75,
+   "val": 8.125,
+   "steps": 163403,
+   "wall": 83.21
+  },
+  {
+   "gen": 8,
+   "train_best": 17.75,
+   "train_median": 3.125,
+   "val": 8.125,
+   "steps": 187931,
+   "wall": 97.18
+  },
+  {
+   "gen": 9,
+   "train_best": 13.5,
+   "train_median": 1.25,
+   "val": 4.75,
+   "steps": 209315,
+   "wall": 104.31
+  },
+  {
+   "gen": 10,
+   "train_best": 17.75,
+   "train_median": 7.25,
+   "val": 7.4375,
+   "steps": 233521,
+   "wall": 111.21
+  },
+  {
+   "gen": 11,
+   "train_best": 15.0,
+   "train_median": 4.5,
+   "val": 12.25,
+   "steps": 254856,
+   "wall": 120.81
+  },
+  {
+   "gen": 12,
+   "train_best": 17.75,
+   "train_median": 2.25,
+   "val": 9.0,
+   "steps": 278400,
+   "wall": 126.63
+  },
+  {
+   "gen": 13,
+   "train_best": 9.25,
+   "train_median": 4.25,
+   "val": 12.375,
+   "steps": 297184,
+   "wall": 128.23
+  },
+  {
+   "gen": 14,
+   "train_best": 18.0,
+   "train_median": 5.75,
+   "val": 13.8125,
+   "steps": 321134,
+   "wall": 131.69
+  },
+  {
+   "gen": 15,
+   "train_best": 35.75,
+   "train_median": 2.125,
+   "val": 13.8125,
+   "steps": 345196,
+   "wall": 136.57
+  },
+  {
+   "gen": 16,
+   "train_best": 17.75,
+   "train_median": 3.75,
+   "val": 15.4375,
+   "steps": 375998,
+   "wall": 144.54
+  },
+  {
+   "gen": 17,
+   "train_best": 23.5,
+   "train_median": 9.0,
+   "val": 8.3125,
+   "steps": 414912,
+   "wall": 154.67
+  },
+  {
+   "gen": 18,
+   "train_best": 29.75,
+   "train_median": 6.0,
+   "val": 12.5,
+   "steps": 443149,
+   "wall": 159.73
+  },
+  {
+   "gen": 19,
+   "train_best": 21.0,
+   "train_median": 8.875,
+   "val": 14.5625,
+   "steps": 478139,
+   "wall": 167.14
+  },
+  {
+   "gen": 20,
+   "train_best": 22.25,
+   "train_median": 10.5,
+   "val": 7.5625,
+   "steps": 521752,
+   "wall": 174.64
+  },
+  {
+   "gen": 21,
+   "train_best": 20.5,
+   "train_median": 5.5,
+   "val": 19.875,
+   "steps": 560212,
+   "wall": 188.74
+  },
+  {
+   "gen": 22,
+   "train_best": 31.25,
+   "train_median": 7.375,
+   "val": 20.875,
+   "steps": 597486,
+   "wall": 193.7
+  },
+  {
+   "gen": 23,
+   "train_best": 19.5,
+   "train_median": 6.25,
+   "val": 10.875,
+   "steps": 631040,
+   "wall": 197.31
+  },
+  {
+   "gen": 24,
+   "train_best": 26.5,
+   "train_median": 5.75,
+   "val": 17.75,
+   "steps": 679700,
+   "wall": 205.56
+  },
+  {
+   "gen": 25,
+   "train_best": 42.5,
+   "train_median": 2.875,
+   "val": 12.8125,
+   "steps": 717247,
+   "wall": 209.73
+  },
+  {
+   "gen": 26,
+   "train_best": 40.25,
+   "train_median": 8.375,
+   "val": 18.4375,
+   "steps": 787003,
+   "wall": 215.92
+  },
+  {
+   "gen": 27,
+   "train_best": 22.0,
+   "train_median": 9.5,
+   "val": 9.0625,
+   "steps": 839586,
+   "wall": 221.33
+  },
+  {
+   "gen": 28,
+   "train_best": 39.75,
+   "train_median": 5.125,
+   "val": 21.3125,
+   "steps": 885021,
+   "wall": 223.68
+  },
+  {
+   "gen": 29,
+   "train_best": 31.75,
+   "train_median": 8.875,
+   "val": 16.3125,
+   "steps": 947349,
+   "wall": 229.49
+  },
+  {
+   "gen": 30,
+   "train_best": 27.5,
+   "train_median": 8.0,
+   "val": 21.3125,
+   "steps": 981391,
+   "wall": 235.45
+  },
+  {
+   "gen": 31,
+   "train_best": 22.0,
+   "train_median": 6.0,
+   "val": 11.875,
+   "steps": 1016853,
+   "wall": 240.52
+  },
+  {
+   "gen": 32,
+   "train_best": 36.75,
+   "train_median": 11.25,
+   "val": 15.375,
+   "steps": 1087174,
+   "wall": 249.14
+  },
+  {
+   "gen": 33,
+   "train_best": 31.0,
+   "train_median": 3.0,
+   "val": 17.3125,
+   "steps": 1148809,
+   "wall": 259.01
+  },
+  {
+   "gen": 34,
+   "train_best": 16.75,
+   "train_median": 7.75,
+   "val": 17.3125,
+   "steps": 1182042,
+   "wall": 262.5
+  },
+  {
+   "gen": 35,
+   "train_best": 25.0,
+   "train_median": 14.5,
+   "val": 16.625,
+   "steps": 1245722,
+   "wall": 271.4
+  },
+  {
+   "gen": 36,
+   "train_best": 20.75,
+   "train_median": 5.0,
+   "val": 17.5,
+   "steps": 1294130,
+   "wall": 277.64
+  },
+  {
+   "gen": 37,
+   "train_best": 23.75,
+   "train_median": 11.5,
+   "val": 15.375,
+   "steps": 1344643,
+   "wall": 286.88
+  },
+  {
+   "gen": 38,
+   "train_best": 34.75,
+   "train_median": 13.0,
+   "val": 13.5625,
+   "steps": 1400946,
+   "wall": 293.02
+  },
+  {
+   "gen": 39,
+   "train_best": 22.75,
+   "train_median": 8.375,
+   "val": 18.9375,
+   "steps": 1445821,
+   "wall": 298.97
+  }
+ ],
+ "best_history": [
+  {
+   "gen": 0,
+   "steps": 12424,
+   "val": 2.4375,
+   "val_metric": 2.4375,
+   "policy": {
+    "tree": {
+     "kind": "op",
+     "op": "eml",
+     "children": [
+      {
+       "kind": "op",
+       "op": "eml",
+       "children": [
+        {
+         "kind": "op",
+         "op": "eml",
+         "children": [
+          {
+           "kind": "var",
+           "var_idx": 4
+          },
+          {
+           "kind": "const",
+           "value": 0.670566245438819
+          }
+         ]
+        },
+        {
+         "kind": "var",
+         "var_idx": 0
+        }
+       ]
+      },
+      {
+       "kind": "const",
+       "value": -1.0648160132207711
+      }
+     ]
+    }
+   }
+  },
+  {
+   "gen": 1,
+   "steps": 33681,
+   "val": 7.0,
+   "val_metric": 7.0,
+   "policy": {
+    "tree": {
+     "kind": "op",
+     "op": "eml",
+     "children": [
+      {
+       "kind": "op",
+       "op": "eml",
+       "children": [
+        {
+         "kind": "op",
+         "op": "eml",
+         "children": [
+          {
+           "kind": "var",
+           "var_idx": 4
+          },
+          {
+           "kind": "op",
+           "op": "eml",
+           "children": [
+            {
+             "kind": "op",
+             "op": "eml",
+             "children": [
+              {
+               "kind": "var",
+               "var_idx": 1
+              },
+              {
+               "kind": "const",
+               "value": 0.8279254054203613
+              }
+             ]
+            },
+            {
+             "kind": "var",
+             "var_idx": 7
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "kind": "var",
+         "var_idx": 0
+        }
+       ]
+      },
+      {
+       "kind": "const",
+       "value": -1.0648160132207711
+      }
+     ]
+    }
+   }
+  },
+  {
+   "gen": 2,
+   "steps": 52305,
+   "val": 7.0625,
+   "val_metric": 7.0625,
+   "policy": {
+    "tree": {
+     "kind": "op",
+     "op": "eml",
+     "children": [
+      {
+       "kind": "op",
+       "op": "eml",
+       "children": [
+        {
+         "kind": "const",
+         "value": -0.32712549797017987
+        },
+        {
+         "kind": "var",
+         "var_idx": 6
+        }
+       ]
+      },
+      {
+       "kind": "var",
+       "var_idx": 7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "gen": 7,
+   "steps": 163403,
+   "val": 8.125,
+   "val_metric": 8.125,
+   "policy": {
+    "tree": {
+     "kind": "op",
+     "op": "eml",
+     "children": [
+      {
+       "kind": "op",
+       "op": "eml",
+       "children": [
+        {
+         "kind": "op",
+         "op": "eml",
+         "children": [
+          {
+           "kind": "var",
+           "var_idx": 4
+          },
+          {
+           "kind": "op",
+           "op": "eml",
+           "children": [
+            {
+             "kind": "op",
+             "op": "eml",
+             "children": [
+              {
+               "kind": "op",
+               "op": "eml",
+               "children": [
+                {
+                 "kind": "const",
+                 "value": -1.737386691803743
+                },
+                {
+                 "kind": "const",
+                 "value": -1.8314354015083283
+                }
+               ]
+              },
+              {
+               "kind": "const",
+               "value": 0.8279254054203613
+              }
+             ]
+            },
+            {
+             "kind": "var",
+             "var_idx": 4
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "kind": "var",
+         "var_idx": 0
+        }
+       ]
+      },
+      {
+       "kind": "op",
+       "op": "eml",
+       "children": [
+        {
+         "kind": "op",
+         "op": "eml",
+         "children": [
+          {
+           "kind": "op",
+           "op": "eml",
+           "children": [
+            {
+             "kind": "var",
+             "var_idx": 4
+            },
+            {
+             "kind": "const",
+             "value": -1.3666476552335625
+            }
+           ]
+          },
+          {
+           "kind": "op",
+           "op": "eml",
+           "children": [
+            {
+             "kind": "var",
+             "var_idx": 2
+            },
+            {
+             "kind": "const",
+             "value": -1.7076390030081794
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "kind": "var",
+         "var_idx": 6
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "gen": 11,
+   "steps": 254856,
+   "val": 12.25,
+   "val_metric": 12.25,
+   "policy": {
+    "tree": {
+     "kind": "op",
+     "op": "eml",
+     "children": [
+      {
+       "kind": "op",
+       "op": "eml",
+       "children": [
+        {
+         "kind": "const",
+         "value": -0.32712549797017987
+        },
+        {
+         "kind": "var",
+         "var_idx": 0
+        }
+       ]
+      },
+      {
+       "kind": "op",
+       "op": "eml",
+       "children": [
+        {
+         "kind": "op",
+         "op": "eml",
+         "children": [
+          {
+           "kind": "var",
+           "var_idx": 3
+          },
+          {
+           "kind": "var",
+           "var_idx": 3
+          }
+         ]
+        },
+        {
+         "kind": "op",
+         "op": "eml",
+         "children": [
+          {
+           "kind": "var",
+           "var_idx": 0
+          },
+          {
+           "kind": "var",
+           "var_idx": 5
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "gen": 13,
+   "steps": 297184,
+   "val": 12.375,
+   "val_metric": 12.375,
+   "policy": {
+    "tree": {
+     "kind": "op",
+     "op": "eml",
+     "children": [
+      {
+       "kind": "op",
+       "op": "eml",
+       "children": [
+        {
+         "kind": "op",
+         "op": "eml",
+         "children": [
+          {
+           "kind": "var",
+           "var_idx": 4
+          },
+          {
+           "kind": "op",
+           "op": "eml",
+           "children": [
+            {
+             "kind": "op",
+             "op": "eml",
+             "children": [
+              {
+               "kind": "op",
+               "op": "eml",
+               "children": [
+                {
+                 "kind": "var",
+                 "var_idx": 4
+                },
+                {
+                 "kind": "const",
+                 "value": 1.6031687305106104
+                }
+               ]
+              },
+              {
+               "kind": "op",
+               "op": "eml",
+               "children": [
+                {
+                 "kind": "var",
+                 "var_idx": 7
+                },
+                {
+                 "kind": "var",
+                 "var_idx": 1
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "kind": "op",
+             "op": "eml",
+             "children": [
+              {
+               "kind": "var",
+               "var_idx": 0
+              },
+              {
+               "kind": "op",
+               "op": "eml",
+               "children": [
+                {
+                 "kind": "var",
+                 "var_idx": 1
+                },
+                {
+                 "kind": "var",
+                 "var_idx": 2
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "kind": "var",
+         "var_idx": 0
+        }
+       ]
+      },
+      {
+       "kind": "op",
+       "op": "eml",
+       "children": [
+        {
+         "kind": "op",
+         "op": "eml",
+         "children": [
+          {
+           "kind": "op",
+           "op": "eml",
+           "children": [
+            {
+             "kind": "const",
+             "value": 0.29132488406984836
+            },
+            {
+             "kind": "var",
+             "var_idx": 2
+            }
+           ]
+          },
+          {
+           "kind": "op",
+           "op": "eml",
+           "children": [
+            {
+             "kind": "const",
+             "value": -1.8792376779675246
+            },
+            {
+             "kind": "var",
+             "var_idx": 6
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "kind": "const",
+         "value": 0.3087438927086277
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "gen": 14,
+   "steps": 321134,
+   "val": 13.8125,
+   "val_metric": 13.8125,
+   "policy": {
+    "tree": {
+     "kind": "op",
+     "op": "eml",
+     "children": [
+      {
+       "kind": "op",
+       "op": "eml",
+       "children": [
+        {
+         "kind": "op",
+         "op": "eml",
+         "children": [
+          {
+           "kind": "var",
+           "var_idx": 4
+          },
+          {
+           "kind": "op",
+           "op": "eml",
+           "children": [
+            {
+             "kind": "op",
+             "op": "eml",
+             "children": [
+              {
+               "kind": "op",
+               "op": "eml",
+               "children": [
+                {
+                 "kind": "var",
+                 "var_idx": 4
+                },
+                {
+                 "kind": "const",
+                 "value": 1.6031687305106104
+                }
+               ]
+              },
+              {
+               "kind": "op",
+               "op": "eml",
+               "children": [
+                {
+                 "kind": "var",
+                 "var_idx": 4
+                },
+                {
+                 "kind": "var",
+                 "var_idx": 1
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "kind": "op",
+             "op": "eml",
+             "children": [
+              {
+               "kind": "var",
+               "var_idx": 0
+              },
+              {
+               "kind": "op",
+               "op": "eml",
+               "children": [
+                {
+                 "kind": "var",
+                 "var_idx": 1
+                },
+                {
+                 "kind": "var",
+                 "var_idx": 2
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "kind": "var",
+         "var_idx": 0
+        }
+       ]
+      },
+      {
+       "kind": "op",
+       "op": "eml",
+       "children": [
+        {
+         "kind": "op",
+         "op": "eml",
+         "children": [
+          {
+           "kind": "var",
+           "var_idx": 5
+          },
+          {
+           "kind": "var",
+           "var_idx": 4
+          }
+         ]
+        },
+        {
+         "kind": "const",
+         "value": 0.3087438927086277
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "gen": 16,
+   "steps": 375998,
+   "val": 15.4375,
+   "val_metric": 15.4375,
+   "policy": {
+    "tree": {
+     "kind": "op",
+     "op": "eml",
+     "children": [
+      {
+       "kind": "op",
+       "op": "eml",
+       "children": [
+        {
+         "kind": "op",
+         "op": "eml",
+         "children": [
+          {
+           "kind": "var",
+           "var_idx": 4
+          },
+          {
+           "kind": "op",
+           "op": "eml",
+           "children": [
+            {
+             "kind": "op",
+             "op": "eml",
+             "children": [
+              {
+               "kind": "op",
+               "op": "eml",
+               "children": [
+                {
+                 "kind": "var",
+                 "var_idx": 1
+                },
+                {
+                 "kind": "const",
+                 "value": 1.6031687305106104
+                }
+               ]
+              },
+              {
+               "kind": "op",
+               "op": "eml",
+               "children": [
+                {
+                 "kind": "var",
+                 "var_idx": 4
+                },
+                {
+                 "kind": "var",
+                 "var_idx": 1
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "kind": "op",
+             "op": "eml",
+             "children": [
+              {
+               "kind": "var",
+               "var_idx": 0
+              },
+              {
+               "kind": "op",
+               "op": "eml",
+               "children": [
+                {
+                 "kind": "var",
+                 "var_idx": 1
+                },
+                {
+                 "kind": "var",
+                 "var_idx": 2
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "kind": "var",
+         "var_idx": 0
+        }
+       ]
+      },
+      {
+       "kind": "op",
+       "op": "eml",
+       "children": [
+        {
+         "kind": "op",
+         "op": "eml",
+         "children": [
+          {
+           "kind": "var",
+           "var_idx": 2
+          },
+          {
+           "kind": "var",
+           "var_idx": 4
+          }
+         ]
+        },
+        {
+         "kind": "const",
+         "value": 0.3087438927086277
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "gen": 21,
+   "steps": 560212,
+   "val": 19.875,
+   "val_metric": 19.875,
+   "policy": {
+    "tree": {
+     "kind": "op",
+     "op": "eml",
+     "children": [
+      {
+       "kind": "op",
+       "op": "eml",
+       "children": [
+        {
+         "kind": "op",
+         "op": "eml",
+         "children": [
+          {
+           "kind": "var",
+           "var_idx": 4
+          },
+          {
+           "kind": "op",
+           "op": "eml",
+           "children": [
+            {
+             "kind": "op",
+             "op": "eml",
+             "children": [
+              {
+               "kind": "op",
+               "op": "eml",
+               "children": [
+                {
+                 "kind": "const",
+                 "value": 0.37640426461263143
+                },
+                {
+                 "kind": "const",
+                 "value": 1.6031687305106104
+                }
+               ]
+              },
+              {
+               "kind": "op",
+               "op": "eml",
+               "children": [
+                {
+                 "kind": "var",
+                 "var_idx": 4
+                },
+                {
+                 "kind": "var",
+                 "var_idx": 1
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "kind": "op",
+             "op": "eml",
+             "children": [
+              {
+               "kind": "var",
+               "var_idx": 0
+              },
+              {
+               "kind": "op",
+               "op": "eml",
+               "children": [
+                {
+                 "kind": "var",
+                 "var_idx": 4
+                },
+                {
+                 "kind": "var",
+                 "var_idx": 2
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "kind": "var",
+         "var_idx": 0
+        }
+       ]
+      },
+      {
+       "kind": "op",
+       "op": "eml",
+       "children": [
+        {
+         "kind": "op",
+         "op": "eml",
+         "children": [
+          {
+           "kind": "var",
+           "var_idx": 5
+          },
+          {
+           "kind": "var",
+           "var_idx": 4
+          }
+         ]
+        },
+        {
+         "kind": "op",
+         "op": "eml",
+         "children": [
+          {
+           "kind": "var",
+           "var_idx": 7
+          },
+          {
+           "kind": "var",
+           "var_idx": 3
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "gen": 22,
+   "steps": 597486,
+   "val": 20.875,
+   "val_metric": 20.875,
+   "policy": {
+    "tree": {
+     "kind": "op",
+     "op": "eml",
+     "children": [
+      {
+       "kind": "op",
+       "op": "eml",
+       "children": [
+        {
+         "kind": "op",
+         "op": "eml",
+         "children": [
+          {
+           "kind": "var",
+           "var_idx": 4
+          },
+          {
+           "kind": "op",
+           "op": "eml",
+           "children": [
+            {
+             "kind": "op",
+             "op": "eml",
+             "children": [
+              {
+               "kind": "op",
+               "op": "eml",
+               "children": [
+                {
+                 "kind": "var",
+                 "var_idx": 1
+                },
+                {
+                 "kind": "const",
+                 "value": 1.6031687305106104
+                }
+               ]
+              },
+              {
+               "kind": "op",
+               "op": "eml",
+               "children": [
+                {
+                 "kind": "var",
+                 "var_idx": 4
+                },
+                {
+                 "kind": "var",
+                 "var_idx": 1
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "kind": "op",
+             "op": "eml",
+             "children": [
+              {
+               "kind": "var",
+               "var_idx": 1
+              },
+              {
+               "kind": "op",
+               "op": "eml",
+               "children": [
+                {
+                 "kind": "var",
+                 "var_idx": 2
+                },
+                {
+                 "kind": "var",
+                 "var_idx": 2
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "kind": "var",
+         "var_idx": 0
+        }
+       ]
+      },
+      {
+       "kind": "op",
+       "op": "eml",
+       "children": [
+        {
+         "kind": "op",
+         "op": "eml",
+         "children": [
+          {
+           "kind": "var",
+           "var_idx": 2
+          },
+          {
+           "kind": "var",
+           "var_idx": 4
+          }
+         ]
+        },
+        {
+         "kind": "const",
+         "value": 0.3087438927086277
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "gen": 28,
+   "steps": 885021,
+   "val": 21.3125,
+   "val_metric": 21.3125,
+   "policy": {
+    "tree": {
+     "kind": "op",
+     "op": "eml",
+     "children": [
+      {
+       "kind": "op",
+       "op": "eml",
+       "children": [
+        {
+         "kind": "op",
+         "op": "eml",
+         "children": [
+          {
+           "kind": "var",
+           "var_idx": 4
+          },
+          {
+           "kind": "op",
+           "op": "eml",
+           "children": [
+            {
+             "kind": "op",
+             "op": "eml",
+             "children": [
+              {
+               "kind": "var",
+               "var_idx": 4
+              },
+              {
+               "kind": "op",
+               "op": "eml",
+               "children": [
+                {
+                 "kind": "var",
+                 "var_idx": 4
+                },
+                {
+                 "kind": "var",
+                 "var_idx": 0
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "kind": "op",
+             "op": "eml",
+             "children": [
+              {
+               "kind": "var",
+               "var_idx": 1
+              },
+              {
+               "kind": "op",
+               "op": "eml",
+               "children": [
+                {
+                 "kind": "var",
+                 "var_idx": 1
+                },
+                {
+                 "kind": "var",
+                 "var_idx": 2
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "kind": "var",
+         "var_idx": 0
+        }
+       ]
+      },
+      {
+       "kind": "op",
+       "op": "eml",
+       "children": [
+        {
+         "kind": "op",
+         "op": "eml",
+         "children": [
+          {
+           "kind": "op",
+           "op": "eml",
+           "children": [
+            {
+             "kind": "op",
+             "op": "eml",
+             "children": [
+              {
+               "kind": "var",
+               "var_idx": 5
+              },
+              {
+               "kind": "var",
+               "var_idx": 4
+              }
+             ]
+            },
+            {
+             "kind": "var",
+             "var_idx": 7
+            }
+           ]
+          },
+          {
+           "kind": "var",
+           "var_idx": 4
+          }
+         ]
+        },
+        {
+         "kind": "const",
+         "value": 0.3087438927086277
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "host": "vm",
+ "git": "f0b9897",
+ "finished_at": "2026-12-31T21:38:31+0000",
+ "last_session_sec": 299.5875508785248
+}
