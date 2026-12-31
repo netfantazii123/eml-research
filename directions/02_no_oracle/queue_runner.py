@@ -39,6 +39,17 @@ def parse(line):
 
 
 def _alive(pid):
+    if os.name == 'nt':
+        # os.kill(pid, 0) would TERMINATE the process on Windows
+        import ctypes
+        k32 = ctypes.windll.kernel32
+        h = k32.OpenProcess(0x1000, False, pid)   # QUERY_LIMITED_INFORMATION
+        if not h:
+            return False
+        code = ctypes.c_ulong()
+        ok = k32.GetExitCodeProcess(h, ctypes.byref(code))
+        k32.CloseHandle(h)
+        return bool(ok) and code.value == 259     # STILL_ACTIVE
     try:
         os.kill(pid, 0)
     except OSError:
@@ -48,6 +59,24 @@ def _alive(pid):
             return b'run.py' in f.read()
     except OSError:
         return True                           # not Linux: trust kill(0)
+
+
+def busy_elsewhere(own):
+    """run.py jobs on this machine not started by this runner (Linux only):
+    jobs of an earlier runner keep going after a restart, and still use cores."""
+    if not os.path.isdir('/proc'):
+        return 0
+    n = 0
+    for d in os.listdir('/proc'):
+        if d.isdigit() and int(d) not in own:
+            try:
+                with open(f'/proc/{d}/cmdline', 'rb') as f:
+                    c = f.read()
+            except OSError:
+                continue
+            if b'02_no_oracle/run.py' in c and b'--task' in c:
+                n += 1
+    return n
 
 
 def take_lock(lock):
@@ -94,7 +123,8 @@ def main():
                   else f'FAILED rc={pr.returncode}', name, flush=True)
             if os.path.exists(lock):
                 os.remove(lock)
-        while pending and len(running) < a.P:
+        while pending and len(running) + busy_elsewhere(
+                {pr.pid for pr in running}) < a.P:
             args, (task, method, seed, pm, gm, km) = pending.pop(0)
             res, ckpt = paths(task, method, seed, pm, gm, a.root, km)
             if os.path.exists(res):
