@@ -20,6 +20,11 @@ sys.path.insert(0, ROOT)
 
 import hybrid_basis  # noqa: E402,F401  registers 'hybrid', 'hybrid_eq'
 import tetris_seed   # noqa: E402
+import config        # noqa: E402  (the tetris config tetris_seed imported)
+
+# Save every 2 generations instead of 10: a GAME generation is ~15-20 s, so a
+# power cut costs at most ~40 s. Saving does not touch the RNG or the search.
+config.EML_CHECKPOINT_EVERY = 2
 
 
 def main(argv=None):
