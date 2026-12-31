@@ -70,6 +70,8 @@ VARIANTS = {
     'eml_d8_const_mixed': dict(basis='eml', oracle=True, depth=8, const=CONST,
                                mixed={'lam': 0.5, 'anneal': 0.5}),
     'nooracle_eml_d8':   dict(basis='eml', oracle=False, depth=8),
+    'classic_const_mixed': dict(basis='classic', oracle=True, const=CONST,
+                                mixed={'lam': 0.5, 'anneal': 0.5}),
 }
 
 

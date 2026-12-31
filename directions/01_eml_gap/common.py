@@ -33,6 +33,8 @@ VARIANTS = {
     'eml_mixed':        dict(basis='eml', oracle=True, mixed=MIXED),
     'classic_mixed':    dict(basis='classic', oracle=True, mixed=MIXED),
     'eml_const_mixed':  dict(basis='eml', oracle=True, const=CONST, mixed=MIXED),
+    'classic_const_mixed': dict(basis='classic', oracle=True, const=CONST, mixed=MIXED),
+    'eml_mixed_fixed':  dict(basis='eml', oracle=True, mixed={'lam': 0.5, 'anneal': None}),
 }
 
 
