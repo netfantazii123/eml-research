@@ -16,6 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 os.environ.setdefault('EML_TETRIS_ENV', 'garbage')
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(ROOT, 'seed_study'))
+sys.path.insert(0, ROOT)
 
 import hybrid_basis  # noqa: E402,F401  registers 'hybrid', 'hybrid_eq'
 import tetris_seed   # noqa: E402
