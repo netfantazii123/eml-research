@@ -100,6 +100,17 @@ VARIANTS = {
 }
 
 
+def for_game(name, games, patience):
+    """A variant rescaled to a game whose baseline plays `games` episodes per
+    individual and stops after `patience` stale generations: the doubled-games
+    variants (pop/2, 2x games) keep the same episodes per generation."""
+    v = dict(VARIANTS[name])
+    v['games'] = games * (2 if v['games'] == 8 else 1)
+    if v['patience']:
+        v['patience'] = patience
+    return Variant(**v)
+
+
 def _seed_pop(basis, size, seed_tree, intensity):
     if seed_tree is not None:
         return search.seed_population(basis, size, seed_tree=seed_tree,
@@ -154,7 +165,10 @@ def run(problem, basis, seed_tree, variant: Variant, *, ckpt_path=None,
             va_ep += problem.val_games
         return val_cache[k]
 
-    if st is None and seed_tree is not None:
+    # medium tasks: the seed formula is itself a candidate (game_phase does
+    # this); Tetris' evolve_ingame does not, distill() compares afterwards.
+    if (st is None and seed_tree is not None
+            and getattr(problem, 'seed_is_candidate', True)):
         best_tree, best_val = seed_tree.clone(), val(seed_tree)
 
     def save(gen, done=False):
@@ -222,10 +236,11 @@ def run(problem, basis, seed_tree, variant: Variant, *, ckpt_path=None,
             def fresh(b=basis, it=intensity):
                 return search.mutate_tree(seed_tree, b, intensity=it)
         new = []
+        bkw = getattr(problem, 'breed_kw', {})
         for i, pop in enumerate(isl):
             new.append(search.breed(pop, fits[i], basis, size=sizes[i],
                                     elitism=elit[i], intensity=intensity,
-                                    fresh=fresh))
+                                    fresh=fresh, **bkw))
         if I > 1 and V['migrate_every'] and (gen + 1) % V['migrate_every'] == 0:
             m = V['migrants']
             # the sorted parents' best replace the tail of the next island
