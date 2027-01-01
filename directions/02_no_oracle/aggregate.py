@@ -139,8 +139,10 @@ def table(task):
               f'из контролей на {eq} из {len(same)} сидов.')
 
     # paired comparisons on shared seeds
-    pairs = [('sym_classic', 'sym_eml'), ('cem_linear', 'sym_classic'),
-             ('cem_mlp', 'sym_classic')]
+    pairs = []
+    for sfx in ('', '_p3.3334g3.75k1.5'):
+        pairs += [('sym_classic' + sfx, 'sym_eml' + sfx), ('cem_linear' + sfx, 'sym_classic' + sfx),
+                  ('cem_mlp' + sfx, 'sym_classic' + sfx)]
     refs = {'eml': ctrl.get('eml', {}), 'classic': ctrl.get('classic', {})}
     lines = []
     for a, b in pairs:
@@ -162,7 +164,10 @@ def table(task):
             f = (lambda r: pct(task, r)) if med else (lambda r: r['test_metric'])
             d = [f(ra[k]) - f(rb[k]) for k in s]
             lo, hi = boot_ci(d)
-            print(f'| {LABEL.get(a, a)} | {LABEL.get(b, b)} | {len(s)} | '
+            def lab(x):
+                base = x.split('_p')[0]
+                return LABEL.get(base, x) + (' [бюджет оракула]' if '_p' in x else '')
+            print(f'| {lab(a)} | {lab(b)} | {len(s)} | '
                   f'{sum(x > 0 for x in d)} | {np.mean(d):+.1f} | [{lo:+.1f}, {hi:+.1f}] | '
                   f'{sign_test(d):.3f} |')
 
