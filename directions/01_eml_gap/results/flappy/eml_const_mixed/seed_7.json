@@ -1,0 +1,3234 @@
+{
+ "task": "flappy",
+ "variant": "eml_const_mixed",
+ "spec": {
+  "basis": "eml",
+  "oracle": true,
+  "const": {
+   "m": 4,
+   "steps": 6,
+   "sigma": 0.3
+  },
+  "mixed": {
+   "lam": 0.5,
+   "anneal": 0.5
+  }
+ },
+ "smoke": false,
+ "ga_seed": 7,
+ "penalty": "medium",
+ "profile": "ramp",
+ "basis": "eml",
+ "no_oracle": false,
+ "max_frames": {
+  "train_val": 1000000,
+  "test": 1000000
+ },
+ "val_games": 32,
+ "oracle": "flappy_bird_with_ai/models/ramp_ga.pt",
+ "budget": {
+  "population": 500,
+  "game_population": 476,
+  "generations": 500,
+  "patience": 100,
+  "dataset_episodes": 500
+ },
+ "dataset_size": 2694234,
+ "val_score": 51.03125,
+ "val_scores": [
+  57,
+  50,
+  51,
+  53,
+  46,
+  50,
+  32,
+  51,
+  42,
+  57,
+  54,
+  48,
+  42,
+  51,
+  47,
+  62,
+  42,
+  49,
+  63,
+  51,
+  48,
+  55,
+  44,
+  56,
+  56,
+  54,
+  58,
+  44,
+  54,
+  48,
+  52,
+  66
+ ],
+ "test_score": 48.166666666666664,
+ "test_std": 6.497125801318682,
+ "test_per_game": [
+  51,
+  48,
+  46,
+  48,
+  46,
+  53,
+  55,
+  50,
+  54,
+  56,
+  49,
+  45,
+  50,
+  52,
+  53,
+  43,
+  52,
+  37,
+  49,
+  37,
+  33,
+  45,
+  51,
+  54,
+  35,
+  51,
+  40,
+  59,
+  55,
+  48
+ ],
+ "test_seeds": [
+  5000,
+  5001,
+  5002,
+  5003,
+  5004,
+  5005,
+  5006,
+  5007,
+  5008,
+  5009,
+  5010,
+  5011,
+  5012,
+  5013,
+  5014,
+  5015,
+  5016,
+  5017,
+  5018,
+  5019,
+  5020,
+  5021,
+  5022,
+  5023,
+  5024,
+  5025,
+  5026,
+  5027,
+  5028,
+  5029
+ ],
+ "size": 21,
+ "depth": 5,
+ "nvars": 3,
+ "formula": "eml(eml(dx, 1.660), eml(eml(gap, y), eml(eml(gap, eml(dx, 2.910)), eml(eml(1.961, dx), eml(gap, gap)))))",
+ "tree": {
+  "kind": "op",
+  "op": "eml",
+  "children": [
+   {
+    "kind": "op",
+    "op": "eml",
+    "children": [
+     {
+      "kind": "var",
+      "var_idx": 2
+     },
+     {
+      "kind": "const",
+      "value": 1.6595037783268916
+     }
+    ]
+   },
+   {
+    "kind": "op",
+    "op": "eml",
+    "children": [
+     {
+      "kind": "op",
+      "op": "eml",
+      "children": [
+       {
+        "kind": "var",
+        "var_idx": 3
+       },
+       {
+        "kind": "var",
+        "var_idx": 0
+       }
+      ]
+     },
+     {
+      "kind": "op",
+      "op": "eml",
+      "children": [
+       {
+        "kind": "op",
+        "op": "eml",
+        "children": [
+         {
+          "kind": "var",
+          "var_idx": 3
+         },
+         {
+          "kind": "op",
+          "op": "eml",
+          "children": [
+           {
+            "kind": "var",
+            "var_idx": 2
+           },
+           {
+            "kind": "const",
+            "value": 2.9096649203920375
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "op",
+        "op": "eml",
+        "children": [
+         {
+          "kind": "op",
+          "op": "eml",
+          "children": [
+           {
+            "kind": "const",
+            "value": 1.9614516630867627
+           },
+           {
+            "kind": "var",
+            "var_idx": 2
+           }
+          ]
+         },
+         {
+          "kind": "op",
+          "op": "eml",
+          "children": [
+           {
+            "kind": "var",
+            "var_idx": 3
+           },
+           {
+            "kind": "var",
+            "var_idx": 3
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "stop_reason": "plateau_100",
+ "generations_run": 330,
+ "fit_sec": 1659.8268430233002,
+ "elapsed_total": 1659.7818010980009,
+ "resumed": false,
+ "code_root": "/home/user/eml-research",
+ "train_episodes": 419928,
+ "const_accept": [
+  74,
+  6696
+ ],
+ "mixed_norm": [
+  42.90625,
+  11511.40625
+ ],
+ "fidelity_final": 0.7655,
+ "history": [
+  {
+   "generation": 0,
+   "phase": "DATA",
+   "best_fitness": 6.735596646956522,
+   "val_score": null,
+   "val_fitness": null,
+   "lam": null,
+   "best_size": 7
+  },
+  {
+   "generation": 1,
+   "phase": "DATA",
+   "best_fitness": 17.774293865410414,
+   "val_score": null,
+   "val_fitness": null,
+   "lam": null,
+   "best_size": 1
+  },
+  {
+   "generation": 2,
+   "phase": "DATA",
+   "best_fitness": 17.777625873701716,
+   "val_score": null,
+   "val_fitness": null,
+   "lam": null,
+   "best_size": 1
+  },
+  {
+   "generation": 3,
+   "phase": "DATA",
+   "best_fitness": 17.88673069911507,
+   "val_score": null,
+   "val_fitness": null,
+   "lam": null,
+   "best_size": 1
+  },
+  {
+   "generation": 4,
+   "phase": "DATA",
+   "best_fitness": 17.99185953991714,
+   "val_score": null,
+   "val_fitness": null,
+   "lam": null,
+   "best_size": 1
+  },
+  {
+   "generation": 5,
+   "phase": "DATA",
+   "best_fitness": 18.642126473503605,
+   "val_score": null,
+   "val_fitness": null,
+   "lam": null,
+   "best_size": 1
+  },
+  {
+   "generation": 6,
+   "phase": "DATA",
+   "best_fitness": 17.418842989065805,
+   "val_score": null,
+   "val_fitness": null,
+   "lam": null,
+   "best_size": 1
+  },
+  {
+   "generation": 7,
+   "phase": "DATA",
+   "best_fitness": 18.320314532914324,
+   "val_score": null,
+   "val_fitness": null,
+   "lam": null,
+   "best_size": 1
+  },
+  {
+   "generation": 8,
+   "phase": "DATA",
+   "best_fitness": 18.25151144604683,
+   "val_score": null,
+   "val_fitness": null,
+   "lam": null,
+   "best_size": 1
+  },
+  {
+   "generation": 9,
+   "phase": "DATA",
+   "best_fitness": 17.62986021447869,
+   "val_score": null,
+   "val_fitness": null,
+   "lam": null,
+   "best_size": 1
+  },
+  {
+   "generation": 10,
+   "phase": "DATA",
+   "best_fitness": 18.186753291453122,
+   "val_score": null,
+   "val_fitness": null,
+   "lam": null,
+   "best_size": 1
+  },
+  {
+   "generation": 11,
+   "phase": "DATA",
+   "best_fitness": 17.87790921040401,
+   "val_score": null,
+   "val_fitness": null,
+   "lam": null,
+   "best_size": 1
+  },
+  {
+   "generation": 12,
+   "phase": "DATA",
+   "best_fitness": 17.690318757786578,
+   "val_score": null,
+   "val_fitness": null,
+   "lam": null,
+   "best_size": 1
+  },
+  {
+   "generation": 13,
+   "phase": "DATA",
+   "best_fitness": 17.585987743830543,
+   "val_score": null,
+   "val_fitness": null,
+   "lam": null,
+   "best_size": 1
+  },
+  {
+   "generation": 14,
+   "phase": "DATA",
+   "best_fitness": 17.87147084205697,
+   "val_score": null,
+   "val_fitness": null,
+   "lam": null,
+   "best_size": 1
+  },
+  {
+   "generation": 15,
+   "phase": "DATA",
+   "best_fitness": 18.53198045973727,
+   "val_score": null,
+   "val_fitness": null,
+   "lam": null,
+   "best_size": 1
+  },
+  {
+   "generation": 16,
+   "phase": "DATA",
+   "best_fitness": 17.69100221224881,
+   "val_score": null,
+   "val_fitness": null,
+   "lam": null,
+   "best_size": 1
+  },
+  {
+   "generation": 17,
+   "phase": "DATA",
+   "best_fitness": 17.720907311336635,
+   "val_score": null,
+   "val_fitness": null,
+   "lam": null,
+   "best_size": 1
+  },
+  {
+   "generation": 18,
+   "phase": "DATA",
+   "best_fitness": 17.507478001020296,
+   "val_score": null,
+   "val_fitness": null,
+   "lam": null,
+   "best_size": 1
+  },
+  {
+   "generation": 19,
+   "phase": "DATA",
+   "best_fitness": 17.59039507411598,
+   "val_score": null,
+   "val_fitness": null,
+   "lam": null,
+   "best_size": 1
+  },
+  {
+   "generation": 20,
+   "phase": "DATA",
+   "best_fitness": 17.524308672508703,
+   "val_score": null,
+   "val_fitness": null,
+   "lam": null,
+   "best_size": 1
+  },
+  {
+   "generation": 21,
+   "phase": "DATA",
+   "best_fitness": 18.10237781165456,
+   "val_score": null,
+   "val_fitness": null,
+   "lam": null,
+   "best_size": 1
+  },
+  {
+   "generation": 22,
+   "phase": "DATA",
+   "best_fitness": 17.896656220985708,
+   "val_score": null,
+   "val_fitness": null,
+   "lam": null,
+   "best_size": 1
+  },
+  {
+   "generation": 23,
+   "phase": "DATA",
+   "best_fitness": 17.3752936591796,
+   "val_score": null,
+   "val_fitness": null,
+   "lam": null,
+   "best_size": 1
+  },
+  {
+   "generation": 24,
+   "phase": "DATA",
+   "best_fitness": 17.860004335673466,
+   "val_score": null,
+   "val_fitness": null,
+   "lam": null,
+   "best_size": 1
+  },
+  {
+   "generation": 25,
+   "phase": "DATA",
+   "best_fitness": 17.46128148814902,
+   "val_score": null,
+   "val_fitness": null,
+   "lam": null,
+   "best_size": 1
+  },
+  {
+   "generation": 26,
+   "phase": "DATA",
+   "best_fitness": 18.023675134448453,
+   "val_score": null,
+   "val_fitness": null,
+   "lam": null,
+   "best_size": 1
+  },
+  {
+   "generation": 27,
+   "phase": "DATA",
+   "best_fitness": 17.88742737299755,
+   "val_score": null,
+   "val_fitness": null,
+   "lam": null,
+   "best_size": 1
+  },
+  {
+   "generation": 28,
+   "phase": "DATA",
+   "best_fitness": 17.416654201604526,
+   "val_score": null,
+   "val_fitness": null,
+   "lam": null,
+   "best_size": 1
+  },
+  {
+   "generation": 29,
+   "phase": "DATA",
+   "best_fitness": 17.797025131432214,
+   "val_score": null,
+   "val_fitness": null,
+   "lam": null,
+   "best_size": 1
+  },
+  {
+   "generation": 30,
+   "phase": "DATA",
+   "best_fitness": 17.39446878046282,
+   "val_score": null,
+   "val_fitness": null,
+   "lam": null,
+   "best_size": 1
+  },
+  {
+   "generation": 31,
+   "phase": "DATA",
+   "best_fitness": 17.831935410562007,
+   "val_score": null,
+   "val_fitness": null,
+   "lam": null,
+   "best_size": 1
+  },
+  {
+   "generation": 32,
+   "phase": "DATA",
+   "best_fitness": 17.639389650379243,
+   "val_score": null,
+   "val_fitness": null,
+   "lam": null,
+   "best_size": 1
+  },
+  {
+   "generation": 33,
+   "phase": "DATA",
+   "best_fitness": 17.940108488587434,
+   "val_score": null,
+   "val_fitness": null,
+   "lam": null,
+   "best_size": 1
+  },
+  {
+   "generation": 34,
+   "phase": "DATA",
+   "best_fitness": 17.7323663692437,
+   "val_score": null,
+   "val_fitness": null,
+   "lam": null,
+   "best_size": 1
+  },
+  {
+   "generation": 35,
+   "phase": "DATA",
+   "best_fitness": 17.783986203648684,
+   "val_score": null,
+   "val_fitness": null,
+   "lam": null,
+   "best_size": 1
+  },
+  {
+   "generation": 36,
+   "phase": "DATA",
+   "best_fitness": 18.10272263450105,
+   "val_score": null,
+   "val_fitness": null,
+   "lam": null,
+   "best_size": 1
+  },
+  {
+   "generation": 37,
+   "phase": "DATA",
+   "best_fitness": 17.84093333416106,
+   "val_score": null,
+   "val_fitness": null,
+   "lam": null,
+   "best_size": 1
+  },
+  {
+   "generation": 38,
+   "phase": "DATA",
+   "best_fitness": 17.537741645430263,
+   "val_score": null,
+   "val_fitness": null,
+   "lam": null,
+   "best_size": 1
+  },
+  {
+   "generation": 39,
+   "phase": "DATA",
+   "best_fitness": 18.141486359310857,
+   "val_score": null,
+   "val_fitness": null,
+   "lam": null,
+   "best_size": 1
+  },
+  {
+   "generation": 40,
+   "phase": "DATA",
+   "best_fitness": 17.84413843924304,
+   "val_score": null,
+   "val_fitness": null,
+   "lam": null,
+   "best_size": 1
+  },
+  {
+   "generation": 41,
+   "phase": "DATA",
+   "best_fitness": 18.1924642870959,
+   "val_score": null,
+   "val_fitness": null,
+   "lam": null,
+   "best_size": 1
+  },
+  {
+   "generation": 42,
+   "phase": "DATA",
+   "best_fitness": 17.81567652281373,
+   "val_score": null,
+   "val_fitness": null,
+   "lam": null,
+   "best_size": 1
+  },
+  {
+   "generation": 43,
+   "phase": "DATA",
+   "best_fitness": 17.90226363800108,
+   "val_score": null,
+   "val_fitness": null,
+   "lam": null,
+   "best_size": 1
+  },
+  {
+   "generation": 44,
+   "phase": "DATA",
+   "best_fitness": 18.53418743035146,
+   "val_score": null,
+   "val_fitness": null,
+   "lam": null,
+   "best_size": 1
+  },
+  {
+   "generation": 45,
+   "phase": "DATA",
+   "best_fitness": 18.148426163905064,
+   "val_score": null,
+   "val_fitness": null,
+   "lam": null,
+   "best_size": 1
+  },
+  {
+   "generation": 46,
+   "phase": "DATA",
+   "best_fitness": 17.811153194616,
+   "val_score": null,
+   "val_fitness": null,
+   "lam": null,
+   "best_size": 1
+  },
+  {
+   "generation": 47,
+   "phase": "DATA",
+   "best_fitness": 18.50673765530282,
+   "val_score": null,
+   "val_fitness": null,
+   "lam": null,
+   "best_size": 1
+  },
+  {
+   "generation": 48,
+   "phase": "DATA",
+   "best_fitness": 18.28188053332248,
+   "val_score": null,
+   "val_fitness": null,
+   "lam": null,
+   "best_size": 1
+  },
+  {
+   "generation": 49,
+   "phase": "DATA",
+   "best_fitness": 17.599221360969857,
+   "val_score": null,
+   "val_fitness": null,
+   "lam": null,
+   "best_size": 1
+  },
+  {
+   "generation": 50,
+   "phase": "GAME",
+   "best_fitness": 0.4879462985569168,
+   "val_score": 0.0,
+   "val_fitness": 110.21875,
+   "lam": 0.5,
+   "best_size": 9
+  },
+  {
+   "generation": 51,
+   "phase": "GAME",
+   "best_fitness": 0.5064905358154945,
+   "val_score": 0.5,
+   "val_fitness": 197.25,
+   "lam": 0.49777777777777776,
+   "best_size": 9
+  },
+  {
+   "generation": 52,
+   "phase": "GAME",
+   "best_fitness": 0.4836551874458057,
+   "val_score": 0.0,
+   "val_fitness": 110.21875,
+   "lam": 0.4955555555555556,
+   "best_size": 9
+  },
+  {
+   "generation": 53,
+   "phase": "GAME",
+   "best_fitness": 0.5580836258737701,
+   "val_score": 2.3125,
+   "val_fitness": 549.1875,
+   "lam": 0.49333333333333335,
+   "best_size": 13
+  },
+  {
+   "generation": 54,
+   "phase": "GAME",
+   "best_fitness": 0.49458715670459663,
+   "val_score": 2.3125,
+   "val_fitness": 549.1875,
+   "lam": 0.4911111111111111,
+   "best_size": 13
+  },
+  {
+   "generation": 55,
+   "phase": "GAME",
+   "best_fitness": 0.5491420397901499,
+   "val_score": 3.375,
+   "val_fitness": 751.3125,
+   "lam": 0.4888888888888889,
+   "best_size": 13
+  },
+  {
+   "generation": 56,
+   "phase": "GAME",
+   "best_fitness": 0.6723454877853832,
+   "val_score": 7.34375,
+   "val_fitness": 1502.6875,
+   "lam": 0.4866666666666667,
+   "best_size": 17
+  },
+  {
+   "generation": 57,
+   "phase": "GAME",
+   "best_fitness": 0.567737252571052,
+   "val_score": 7.34375,
+   "val_fitness": 1502.6875,
+   "lam": 0.48444444444444446,
+   "best_size": 17
+  },
+  {
+   "generation": 58,
+   "phase": "GAME",
+   "best_fitness": 0.5962373847689081,
+   "val_score": 7.375,
+   "val_fitness": 1504.46875,
+   "lam": 0.4822222222222222,
+   "best_size": 17
+  },
+  {
+   "generation": 59,
+   "phase": "GAME",
+   "best_fitness": 0.615090334103559,
+   "val_score": 5.09375,
+   "val_fitness": 1044.125,
+   "lam": 0.48,
+   "best_size": 19
+  },
+  {
+   "generation": 60,
+   "phase": "GAME",
+   "best_fitness": 0.7154805314557267,
+   "val_score": 7.625,
+   "val_fitness": 1556.875,
+   "lam": 0.4777777777777778,
+   "best_size": 19
+  },
+  {
+   "generation": 61,
+   "phase": "GAME",
+   "best_fitness": 0.6371827743626262,
+   "val_score": 8.0,
+   "val_fitness": 1625.96875,
+   "lam": 0.47555555555555556,
+   "best_size": 17
+  },
+  {
+   "generation": 62,
+   "phase": "GAME",
+   "best_fitness": 0.5868973802153725,
+   "val_score": 6.34375,
+   "val_fitness": 1318.09375,
+   "lam": 0.47333333333333333,
+   "best_size": 19
+  },
+  {
+   "generation": 63,
+   "phase": "GAME",
+   "best_fitness": 0.6755663479191796,
+   "val_score": 6.71875,
+   "val_fitness": 1384.71875,
+   "lam": 0.4711111111111111,
+   "best_size": 17
+  },
+  {
+   "generation": 64,
+   "phase": "GAME",
+   "best_fitness": 0.62748426351407,
+   "val_score": 3.75,
+   "val_fitness": 795.53125,
+   "lam": 0.4688888888888889,
+   "best_size": 17
+  },
+  {
+   "generation": 65,
+   "phase": "GAME",
+   "best_fitness": 0.7265448198689164,
+   "val_score": 7.46875,
+   "val_fitness": 1529.3125,
+   "lam": 0.4666666666666667,
+   "best_size": 19
+  },
+  {
+   "generation": 66,
+   "phase": "GAME",
+   "best_fitness": 0.663445086153861,
+   "val_score": 8.125,
+   "val_fitness": 1652.53125,
+   "lam": 0.46444444444444444,
+   "best_size": 19
+  },
+  {
+   "generation": 67,
+   "phase": "GAME",
+   "best_fitness": 0.5950616817078664,
+   "val_score": 2.6875,
+   "val_fitness": 623.15625,
+   "lam": 0.4622222222222222,
+   "best_size": 19
+  },
+  {
+   "generation": 68,
+   "phase": "GAME",
+   "best_fitness": 0.7638714044266178,
+   "val_score": 7.125,
+   "val_fitness": 1457.6875,
+   "lam": 0.46,
+   "best_size": 13
+  },
+  {
+   "generation": 69,
+   "phase": "GAME",
+   "best_fitness": 0.596292049236314,
+   "val_score": 4.25,
+   "val_fitness": 867.125,
+   "lam": 0.4577777777777778,
+   "best_size": 19
+  },
+  {
+   "generation": 70,
+   "phase": "GAME",
+   "best_fitness": 0.7656358770157872,
+   "val_score": 6.96875,
+   "val_fitness": 1425.625,
+   "lam": 0.45555555555555555,
+   "best_size": 19
+  },
+  {
+   "generation": 71,
+   "phase": "GAME",
+   "best_fitness": 0.5982958018340091,
+   "val_score": 7.21875,
+   "val_fitness": 1481.875,
+   "lam": 0.4533333333333333,
+   "best_size": 19
+  },
+  {
+   "generation": 72,
+   "phase": "GAME",
+   "best_fitness": 0.6198397377841721,
+   "val_score": 6.75,
+   "val_fitness": 1391.625,
+   "lam": 0.45111111111111113,
+   "best_size": 13
+  },
+  {
+   "generation": 73,
+   "phase": "GAME",
+   "best_fitness": 0.6101651426855202,
+   "val_score": 7.65625,
+   "val_fitness": 1562.78125,
+   "lam": 0.4488888888888889,
+   "best_size": 19
+  },
+  {
+   "generation": 74,
+   "phase": "GAME",
+   "best_fitness": 0.5658739374518609,
+   "val_score": 6.21875,
+   "val_fitness": 1294.0,
+   "lam": 0.44666666666666666,
+   "best_size": 19
+  },
+  {
+   "generation": 75,
+   "phase": "GAME",
+   "best_fitness": 0.7165903779918907,
+   "val_score": 7.6875,
+   "val_fitness": 1568.6875,
+   "lam": 0.4444444444444444,
+   "best_size": 19
+  },
+  {
+   "generation": 76,
+   "phase": "GAME",
+   "best_fitness": 0.6879721456840718,
+   "val_score": 6.59375,
+   "val_fitness": 1362.8125,
+   "lam": 0.44222222222222224,
+   "best_size": 19
+  },
+  {
+   "generation": 77,
+   "phase": "GAME",
+   "best_fitness": 0.7836945587188096,
+   "val_score": 8.09375,
+   "val_fitness": 1648.09375,
+   "lam": 0.44,
+   "best_size": 19
+  },
+  {
+   "generation": 78,
+   "phase": "GAME",
+   "best_fitness": 0.5017846190289342,
+   "val_score": 2.40625,
+   "val_fitness": 569.71875,
+   "lam": 0.43777777777777777,
+   "best_size": 19
+  },
+  {
+   "generation": 79,
+   "phase": "GAME",
+   "best_fitness": 0.5364679299336831,
+   "val_score": 7.9375,
+   "val_fitness": 1618.9375,
+   "lam": 0.4355555555555556,
+   "best_size": 17
+  },
+  {
+   "generation": 80,
+   "phase": "GAME",
+   "best_fitness": 0.6668837678568833,
+   "val_score": 7.03125,
+   "val_fitness": 1439.875,
+   "lam": 0.43333333333333335,
+   "best_size": 17
+  },
+  {
+   "generation": 81,
+   "phase": "GAME",
+   "best_fitness": 0.6773332567951829,
+   "val_score": 6.03125,
+   "val_fitness": 1255.9375,
+   "lam": 0.4311111111111111,
+   "best_size": 17
+  },
+  {
+   "generation": 82,
+   "phase": "GAME",
+   "best_fitness": 0.5037793988848682,
+   "val_score": 6.03125,
+   "val_fitness": 1255.9375,
+   "lam": 0.4288888888888889,
+   "best_size": 17
+  },
+  {
+   "generation": 83,
+   "phase": "GAME",
+   "best_fitness": 0.5555953498713868,
+   "val_score": 6.75,
+   "val_fitness": 1386.75,
+   "lam": 0.42666666666666664,
+   "best_size": 17
+  },
+  {
+   "generation": 84,
+   "phase": "GAME",
+   "best_fitness": 0.6314444244379532,
+   "val_score": 8.75,
+   "val_fitness": 1771.46875,
+   "lam": 0.42444444444444446,
+   "best_size": 17
+  },
+  {
+   "generation": 85,
+   "phase": "GAME",
+   "best_fitness": 0.6086450233247591,
+   "val_score": 5.25,
+   "val_fitness": 1065.28125,
+   "lam": 0.4222222222222222,
+   "best_size": 19
+  },
+  {
+   "generation": 86,
+   "phase": "GAME",
+   "best_fitness": 0.6214072546540523,
+   "val_score": 8.1875,
+   "val_fitness": 1664.0625,
+   "lam": 0.42,
+   "best_size": 19
+  },
+  {
+   "generation": 87,
+   "phase": "GAME",
+   "best_fitness": 0.6522685110423236,
+   "val_score": 7.5,
+   "val_fitness": 1535.5625,
+   "lam": 0.4177777777777778,
+   "best_size": 19
+  },
+  {
+   "generation": 88,
+   "phase": "GAME",
+   "best_fitness": 0.5347761596740831,
+   "val_score": 8.71875,
+   "val_fitness": 1767.40625,
+   "lam": 0.41555555555555557,
+   "best_size": 19
+  },
+  {
+   "generation": 89,
+   "phase": "GAME",
+   "best_fitness": 0.7043414811585357,
+   "val_score": 7.71875,
+   "val_fitness": 1576.875,
+   "lam": 0.41333333333333333,
+   "best_size": 19
+  },
+  {
+   "generation": 90,
+   "phase": "GAME",
+   "best_fitness": 0.569387214253535,
+   "val_score": 7.71875,
+   "val_fitness": 1576.875,
+   "lam": 0.4111111111111111,
+   "best_size": 19
+  },
+  {
+   "generation": 91,
+   "phase": "GAME",
+   "best_fitness": 0.6766857828932389,
+   "val_score": 8.3125,
+   "val_fitness": 1688.34375,
+   "lam": 0.40888888888888886,
+   "best_size": 17
+  },
+  {
+   "generation": 92,
+   "phase": "GAME",
+   "best_fitness": 0.6037035407129674,
+   "val_score": 8.6875,
+   "val_fitness": 1760.875,
+   "lam": 0.4066666666666667,
+   "best_size": 19
+  },
+  {
+   "generation": 93,
+   "phase": "GAME",
+   "best_fitness": 0.6014616021663203,
+   "val_score": 7.59375,
+   "val_fitness": 1553.6875,
+   "lam": 0.40444444444444444,
+   "best_size": 19
+  },
+  {
+   "generation": 94,
+   "phase": "GAME",
+   "best_fitness": 0.5815622613148091,
+   "val_score": 9.59375,
+   "val_fitness": 1934.71875,
+   "lam": 0.4022222222222222,
+   "best_size": 21
+  },
+  {
+   "generation": 95,
+   "phase": "GAME",
+   "best_fitness": 0.5579061182078447,
+   "val_score": 9.59375,
+   "val_fitness": 1934.71875,
+   "lam": 0.4,
+   "best_size": 21
+  },
+  {
+   "generation": 96,
+   "phase": "GAME",
+   "best_fitness": 0.6558310371403797,
+   "val_score": 7.84375,
+   "val_fitness": 1600.9375,
+   "lam": 0.3977777777777778,
+   "best_size": 19
+  },
+  {
+   "generation": 97,
+   "phase": "GAME",
+   "best_fitness": 0.6046031370953288,
+   "val_score": 4.59375,
+   "val_fitness": 973.65625,
+   "lam": 0.39555555555555555,
+   "best_size": 19
+  },
+  {
+   "generation": 98,
+   "phase": "GAME",
+   "best_fitness": 0.690236536164276,
+   "val_score": 8.34375,
+   "val_fitness": 1696.125,
+   "lam": 0.3933333333333333,
+   "best_size": 19
+  },
+  {
+   "generation": 99,
+   "phase": "GAME",
+   "best_fitness": 0.5670098884383796,
+   "val_score": 4.59375,
+   "val_fitness": 973.65625,
+   "lam": 0.39111111111111113,
+   "best_size": 19
+  },
+  {
+   "generation": 100,
+   "phase": "GAME",
+   "best_fitness": 0.5245516535631416,
+   "val_score": 6.75,
+   "val_fitness": 1396.75,
+   "lam": 0.3888888888888889,
+   "best_size": 19
+  },
+  {
+   "generation": 101,
+   "phase": "GAME",
+   "best_fitness": 0.6288294740666462,
+   "val_score": 7.1875,
+   "val_fitness": 1469.03125,
+   "lam": 0.38666666666666666,
+   "best_size": 19
+  },
+  {
+   "generation": 102,
+   "phase": "GAME",
+   "best_fitness": 0.5328224685006758,
+   "val_score": 7.1875,
+   "val_fitness": 1469.03125,
+   "lam": 0.3844444444444445,
+   "best_size": 19
+  },
+  {
+   "generation": 103,
+   "phase": "GAME",
+   "best_fitness": 0.5577466776145288,
+   "val_score": 5.90625,
+   "val_fitness": 1232.1875,
+   "lam": 0.38222222222222224,
+   "best_size": 19
+  },
+  {
+   "generation": 104,
+   "phase": "GAME",
+   "best_fitness": 0.555302585633111,
+   "val_score": 10.96875,
+   "val_fitness": 2195.65625,
+   "lam": 0.38,
+   "best_size": 21
+  },
+  {
+   "generation": 105,
+   "phase": "GAME",
+   "best_fitness": 0.5927836402125629,
+   "val_score": 9.78125,
+   "val_fitness": 1969.25,
+   "lam": 0.37777777777777777,
+   "best_size": 17
+  },
+  {
+   "generation": 106,
+   "phase": "GAME",
+   "best_fitness": 0.616738661696531,
+   "val_score": 8.65625,
+   "val_fitness": 1750.125,
+   "lam": 0.37555555555555553,
+   "best_size": 15
+  },
+  {
+   "generation": 107,
+   "phase": "GAME",
+   "best_fitness": 0.5886320004069117,
+   "val_score": 8.40625,
+   "val_fitness": 1707.78125,
+   "lam": 0.3733333333333333,
+   "best_size": 19
+  },
+  {
+   "generation": 108,
+   "phase": "GAME",
+   "best_fitness": 0.5865634639810495,
+   "val_score": 7.5,
+   "val_fitness": 1535.3125,
+   "lam": 0.3711111111111111,
+   "best_size": 19
+  },
+  {
+   "generation": 109,
+   "phase": "GAME",
+   "best_fitness": 0.5886199825609277,
+   "val_score": 10.21875,
+   "val_fitness": 2053.71875,
+   "lam": 0.3688888888888889,
+   "best_size": 21
+  },
+  {
+   "generation": 110,
+   "phase": "GAME",
+   "best_fitness": 0.615444367906294,
+   "val_score": 7.875,
+   "val_fitness": 1606.78125,
+   "lam": 0.3666666666666667,
+   "best_size": 19
+  },
+  {
+   "generation": 111,
+   "phase": "GAME",
+   "best_fitness": 0.6296522989056983,
+   "val_score": 6.25,
+   "val_fitness": 1297.84375,
+   "lam": 0.36444444444444446,
+   "best_size": 19
+  },
+  {
+   "generation": 112,
+   "phase": "GAME",
+   "best_fitness": 0.5600989200370096,
+   "val_score": 10.40625,
+   "val_fitness": 2087.125,
+   "lam": 0.3622222222222222,
+   "best_size": 21
+  },
+  {
+   "generation": 113,
+   "phase": "GAME",
+   "best_fitness": 0.6862847835375158,
+   "val_score": 7.6875,
+   "val_fitness": 1571.21875,
+   "lam": 0.36,
+   "best_size": 19
+  },
+  {
+   "generation": 114,
+   "phase": "GAME",
+   "best_fitness": 0.5619961048863311,
+   "val_score": 8.15625,
+   "val_fitness": 1665.625,
+   "lam": 0.35777777777777775,
+   "best_size": 19
+  },
+  {
+   "generation": 115,
+   "phase": "GAME",
+   "best_fitness": 0.5205822843246961,
+   "val_score": 8.0625,
+   "val_fitness": 1647.28125,
+   "lam": 0.35555555555555557,
+   "best_size": 19
+  },
+  {
+   "generation": 116,
+   "phase": "GAME",
+   "best_fitness": 0.5743099825609278,
+   "val_score": 9.03125,
+   "val_fitness": 1820.71875,
+   "lam": 0.35333333333333333,
+   "best_size": 13
+  },
+  {
+   "generation": 117,
+   "phase": "GAME",
+   "best_fitness": 0.6168922989056983,
+   "val_score": 6.4375,
+   "val_fitness": 1333.75,
+   "lam": 0.35111111111111115,
+   "best_size": 19
+  },
+  {
+   "generation": 118,
+   "phase": "GAME",
+   "best_fitness": 0.4767063103282906,
+   "val_score": 7.5,
+   "val_fitness": 1535.5625,
+   "lam": 0.3488888888888889,
+   "best_size": 19
+  },
+  {
+   "generation": 119,
+   "phase": "GAME",
+   "best_fitness": 0.6507486253651307,
+   "val_score": 8.5,
+   "val_fitness": 1723.46875,
+   "lam": 0.3466666666666667,
+   "best_size": 17
+  },
+  {
+   "generation": 120,
+   "phase": "GAME",
+   "best_fitness": 0.6431298694976094,
+   "val_score": 7.625,
+   "val_fitness": 1558.96875,
+   "lam": 0.34444444444444444,
+   "best_size": 19
+  },
+  {
+   "generation": 121,
+   "phase": "GAME",
+   "best_fitness": 0.43634635634806446,
+   "val_score": 8.09375,
+   "val_fitness": 1653.59375,
+   "lam": 0.3422222222222222,
+   "best_size": 19
+  },
+  {
+   "generation": 122,
+   "phase": "GAME",
+   "best_fitness": 0.555571065527314,
+   "val_score": 8.9375,
+   "val_fitness": 1813.15625,
+   "lam": 0.33999999999999997,
+   "best_size": 19
+  },
+  {
+   "generation": 123,
+   "phase": "GAME",
+   "best_fitness": 0.5370704523985991,
+   "val_score": 7.90625,
+   "val_fitness": 1617.15625,
+   "lam": 0.3377777777777778,
+   "best_size": 19
+  },
+  {
+   "generation": 124,
+   "phase": "GAME",
+   "best_fitness": 0.5794775505854199,
+   "val_score": 6.4375,
+   "val_fitness": 1333.125,
+   "lam": 0.33555555555555555,
+   "best_size": 21
+  },
+  {
+   "generation": 125,
+   "phase": "GAME",
+   "best_fitness": 0.598923478804261,
+   "val_score": 7.46875,
+   "val_fitness": 1534.59375,
+   "lam": 0.33333333333333337,
+   "best_size": 15
+  },
+  {
+   "generation": 126,
+   "phase": "GAME",
+   "best_fitness": 0.5474266210828695,
+   "val_score": 7.75,
+   "val_fitness": 1579.15625,
+   "lam": 0.33111111111111113,
+   "best_size": 15
+  },
+  {
+   "generation": 127,
+   "phase": "GAME",
+   "best_fitness": 0.5404019034747352,
+   "val_score": 7.6875,
+   "val_fitness": 1571.5,
+   "lam": 0.3288888888888889,
+   "best_size": 19
+  },
+  {
+   "generation": 128,
+   "phase": "GAME",
+   "best_fitness": 0.6142277672174508,
+   "val_score": 7.34375,
+   "val_fitness": 1498.90625,
+   "lam": 0.32666666666666666,
+   "best_size": 13
+  },
+  {
+   "generation": 129,
+   "phase": "GAME",
+   "best_fitness": 0.6138687020970484,
+   "val_score": 7.21875,
+   "val_fitness": 1481.8125,
+   "lam": 0.3244444444444444,
+   "best_size": 17
+  },
+  {
+   "generation": 130,
+   "phase": "GAME",
+   "best_fitness": 0.5780397753750611,
+   "val_score": 7.9375,
+   "val_fitness": 1618.9375,
+   "lam": 0.3222222222222222,
+   "best_size": 19
+  },
+  {
+   "generation": 131,
+   "phase": "GAME",
+   "best_fitness": 0.5083801360247635,
+   "val_score": 8.40625,
+   "val_fitness": 1702.4375,
+   "lam": 0.32,
+   "best_size": 15
+  },
+  {
+   "generation": 132,
+   "phase": "GAME",
+   "best_fitness": 0.6787137489161132,
+   "val_score": 9.125,
+   "val_fitness": 1844.5625,
+   "lam": 0.31777777777777777,
+   "best_size": 19
+  },
+  {
+   "generation": 133,
+   "phase": "GAME",
+   "best_fitness": 0.48788084889528327,
+   "val_score": 10.6875,
+   "val_fitness": 2143.125,
+   "lam": 0.3155555555555556,
+   "best_size": 21
+  },
+  {
+   "generation": 134,
+   "phase": "GAME",
+   "best_fitness": 0.6744626378050022,
+   "val_score": 7.0625,
+   "val_fitness": 1452.5,
+   "lam": 0.31333333333333335,
+   "best_size": 19
+  },
+  {
+   "generation": 135,
+   "phase": "GAME",
+   "best_fitness": 0.46248691294512023,
+   "val_score": 8.09375,
+   "val_fitness": 1648.71875,
+   "lam": 0.3111111111111111,
+   "best_size": 19
+  },
+  {
+   "generation": 136,
+   "phase": "GAME",
+   "best_fitness": 0.5196120259842176,
+   "val_score": 10.15625,
+   "val_fitness": 2032.40625,
+   "lam": 0.3088888888888889,
+   "best_size": 21
+  },
+  {
+   "generation": 137,
+   "phase": "GAME",
+   "best_fitness": 0.5186752368080685,
+   "val_score": 9.03125,
+   "val_fitness": 1820.71875,
+   "lam": 0.30666666666666664,
+   "best_size": 13
+  },
+  {
+   "generation": 138,
+   "phase": "GAME",
+   "best_fitness": 0.45550135738956465,
+   "val_score": 10.53125,
+   "val_fitness": 2113.4375,
+   "lam": 0.3044444444444444,
+   "best_size": 21
+  },
+  {
+   "generation": 139,
+   "phase": "GAME",
+   "best_fitness": 0.5809992668807797,
+   "val_score": 7.6875,
+   "val_fitness": 1571.25,
+   "lam": 0.3022222222222222,
+   "best_size": 19
+  },
+  {
+   "generation": 140,
+   "phase": "GAME",
+   "best_fitness": 0.5509862376654895,
+   "val_score": 5.71875,
+   "val_fitness": 1194.46875,
+   "lam": 0.3,
+   "best_size": 21
+  },
+  {
+   "generation": 141,
+   "phase": "GAME",
+   "best_fitness": 0.6592207143237758,
+   "val_score": 8.4375,
+   "val_fitness": 1705.15625,
+   "lam": 0.2977777777777778,
+   "best_size": 17
+  },
+  {
+   "generation": 142,
+   "phase": "GAME",
+   "best_fitness": 0.35567713941085,
+   "val_score": 7.84375,
+   "val_fitness": 1595.03125,
+   "lam": 0.29555555555555557,
+   "best_size": 13
+  },
+  {
+   "generation": 143,
+   "phase": "GAME",
+   "best_fitness": 0.5106026516109343,
+   "val_score": 7.84375,
+   "val_fitness": 1595.03125,
+   "lam": 0.29333333333333333,
+   "best_size": 13
+  },
+  {
+   "generation": 144,
+   "phase": "GAME",
+   "best_fitness": 0.53186043452355,
+   "val_score": 7.625,
+   "val_fitness": 1559.03125,
+   "lam": 0.2911111111111111,
+   "best_size": 19
+  },
+  {
+   "generation": 145,
+   "phase": "GAME",
+   "best_fitness": 0.5456103728570528,
+   "val_score": 9.65625,
+   "val_fitness": 1947.28125,
+   "lam": 0.28888888888888886,
+   "best_size": 19
+  },
+  {
+   "generation": 146,
+   "phase": "GAME",
+   "best_fitness": 0.36745828777375705,
+   "val_score": 5.5625,
+   "val_fitness": 1165.3125,
+   "lam": 0.2866666666666666,
+   "best_size": 19
+  },
+  {
+   "generation": 147,
+   "phase": "GAME",
+   "best_fitness": 0.46969402362994284,
+   "val_score": 9.75,
+   "val_fitness": 1965.15625,
+   "lam": 0.28444444444444444,
+   "best_size": 21
+  },
+  {
+   "generation": 148,
+   "phase": "GAME",
+   "best_fitness": 0.517951869952963,
+   "val_score": 7.65625,
+   "val_fitness": 1565.28125,
+   "lam": 0.28222222222222226,
+   "best_size": 17
+  },
+  {
+   "generation": 149,
+   "phase": "GAME",
+   "best_fitness": 0.49255869265088437,
+   "val_score": 11.15625,
+   "val_fitness": 2229.8125,
+   "lam": 0.28,
+   "best_size": 21
+  },
+  {
+   "generation": 150,
+   "phase": "GAME",
+   "best_fitness": 0.48070541047216286,
+   "val_score": 8.09375,
+   "val_fitness": 1648.75,
+   "lam": 0.2777777777777778,
+   "best_size": 19
+  },
+  {
+   "generation": 151,
+   "phase": "GAME",
+   "best_fitness": 0.5666902193932171,
+   "val_score": 8.34375,
+   "val_fitness": 1695.9375,
+   "lam": 0.27555555555555555,
+   "best_size": 19
+  },
+  {
+   "generation": 152,
+   "phase": "GAME",
+   "best_fitness": 0.43148215924779465,
+   "val_score": 9.78125,
+   "val_fitness": 1970.59375,
+   "lam": 0.2733333333333333,
+   "best_size": 21
+  },
+  {
+   "generation": 153,
+   "phase": "GAME",
+   "best_fitness": 0.5793765256523908,
+   "val_score": 8.625,
+   "val_fitness": 1749.6875,
+   "lam": 0.2711111111111111,
+   "best_size": 19
+  },
+  {
+   "generation": 154,
+   "phase": "GAME",
+   "best_fitness": 0.4332805475868684,
+   "val_score": 7.59375,
+   "val_fitness": 1553.4375,
+   "lam": 0.2688888888888889,
+   "best_size": 17
+  },
+  {
+   "generation": 155,
+   "phase": "GAME",
+   "best_fitness": 0.5413346717821279,
+   "val_score": 9.0625,
+   "val_fitness": 1832.4375,
+   "lam": 0.26666666666666666,
+   "best_size": 15
+  },
+  {
+   "generation": 156,
+   "phase": "GAME",
+   "best_fitness": 0.4896410936720389,
+   "val_score": 7.625,
+   "val_fitness": 1558.96875,
+   "lam": 0.2644444444444445,
+   "best_size": 17
+  },
+  {
+   "generation": 157,
+   "phase": "GAME",
+   "best_fitness": 0.48704858777424154,
+   "val_score": 10.375,
+   "val_fitness": 2084.0625,
+   "lam": 0.26222222222222225,
+   "best_size": 19
+  },
+  {
+   "generation": 158,
+   "phase": "GAME",
+   "best_fitness": 0.44134099954949063,
+   "val_score": 8.40625,
+   "val_fitness": 1707.78125,
+   "lam": 0.26,
+   "best_size": 19
+  },
+  {
+   "generation": 159,
+   "phase": "GAME",
+   "best_fitness": 0.47697252910145177,
+   "val_score": 10.96875,
+   "val_fitness": 2194.59375,
+   "lam": 0.2577777777777778,
+   "best_size": 15
+  },
+  {
+   "generation": 160,
+   "phase": "GAME",
+   "best_fitness": 0.5304047942916104,
+   "val_score": 9.875,
+   "val_fitness": 1988.875,
+   "lam": 0.25555555555555554,
+   "best_size": 21
+  },
+  {
+   "generation": 161,
+   "phase": "GAME",
+   "best_fitness": 0.4684834895583555,
+   "val_score": 4.90625,
+   "val_fitness": 1039.0625,
+   "lam": 0.2533333333333333,
+   "best_size": 19
+  },
+  {
+   "generation": 162,
+   "phase": "GAME",
+   "best_fitness": 0.5595977979295945,
+   "val_score": 9.28125,
+   "val_fitness": 1874.0,
+   "lam": 0.2511111111111111,
+   "best_size": 15
+  },
+  {
+   "generation": 163,
+   "phase": "GAME",
+   "best_fitness": 0.4308321106606018,
+   "val_score": 5.21875,
+   "val_fitness": 1092.0625,
+   "lam": 0.24888888888888888,
+   "best_size": 19
+  },
+  {
+   "generation": 164,
+   "phase": "GAME",
+   "best_fitness": 0.39409794218947547,
+   "val_score": 5.53125,
+   "val_fitness": 1165.96875,
+   "lam": 0.24666666666666665,
+   "best_size": 21
+  },
+  {
+   "generation": 165,
+   "phase": "GAME",
+   "best_fitness": 0.49272280739997965,
+   "val_score": 6.65625,
+   "val_fitness": 1374.6875,
+   "lam": 0.24444444444444446,
+   "best_size": 17
+  },
+  {
+   "generation": 166,
+   "phase": "GAME",
+   "best_fitness": 0.4186889942015085,
+   "val_score": 10.5625,
+   "val_fitness": 2119.125,
+   "lam": 0.24222222222222223,
+   "best_size": 21
+  },
+  {
+   "generation": 167,
+   "phase": "GAME",
+   "best_fitness": 0.5258102893432736,
+   "val_score": 15.5,
+   "val_fitness": 3037.9375,
+   "lam": 0.24,
+   "best_size": 17
+  },
+  {
+   "generation": 168,
+   "phase": "GAME",
+   "best_fitness": 0.5323208271448848,
+   "val_score": 16.375,
+   "val_fitness": 3179.78125,
+   "lam": 0.23777777777777775,
+   "best_size": 17
+  },
+  {
+   "generation": 169,
+   "phase": "GAME",
+   "best_fitness": 0.5263992868388291,
+   "val_score": 22.15625,
+   "val_fitness": 4285.9375,
+   "lam": 0.23555555555555557,
+   "best_size": 15
+  },
+  {
+   "generation": 170,
+   "phase": "GAME",
+   "best_fitness": 0.9167991512984842,
+   "val_score": 46.6875,
+   "val_fitness": 8965.40625,
+   "lam": 0.23333333333333334,
+   "best_size": 15
+  },
+  {
+   "generation": 171,
+   "phase": "GAME",
+   "best_fitness": 0.9891967256204192,
+   "val_score": 46.6875,
+   "val_fitness": 8965.40625,
+   "lam": 0.2311111111111111,
+   "best_size": 15
+  },
+  {
+   "generation": 172,
+   "phase": "GAME",
+   "best_fitness": 0.9140234195114153,
+   "val_score": 45.65625,
+   "val_fitness": 8773.9375,
+   "lam": 0.22888888888888886,
+   "best_size": 15
+  },
+  {
+   "generation": 173,
+   "phase": "GAME",
+   "best_fitness": 0.9939174521515456,
+   "val_score": 44.28125,
+   "val_fitness": 8503.0,
+   "lam": 0.22666666666666668,
+   "best_size": 19
+  },
+  {
+   "generation": 174,
+   "phase": "GAME",
+   "best_fitness": 0.8527953085504739,
+   "val_score": 44.40625,
+   "val_fitness": 8541.625,
+   "lam": 0.22444444444444445,
+   "best_size": 15
+  },
+  {
+   "generation": 175,
+   "phase": "GAME",
+   "best_fitness": 1.0796920913807386,
+   "val_score": 42.28125,
+   "val_fitness": 8123.03125,
+   "lam": 0.2222222222222222,
+   "best_size": 19
+  },
+  {
+   "generation": 176,
+   "phase": "GAME",
+   "best_fitness": 1.04191517199285,
+   "val_score": 45.125,
+   "val_fitness": 8671.21875,
+   "lam": 0.21999999999999997,
+   "best_size": 15
+  },
+  {
+   "generation": 177,
+   "phase": "GAME",
+   "best_fitness": 1.052804538421667,
+   "val_score": 47.25,
+   "val_fitness": 9074.625,
+   "lam": 0.2177777777777778,
+   "best_size": 19
+  },
+  {
+   "generation": 178,
+   "phase": "GAME",
+   "best_fitness": 1.062027637829223,
+   "val_score": 43.9375,
+   "val_fitness": 8432.96875,
+   "lam": 0.21555555555555556,
+   "best_size": 21
+  },
+  {
+   "generation": 179,
+   "phase": "GAME",
+   "best_fitness": 0.9695590893897778,
+   "val_score": 45.9375,
+   "val_fitness": 8824.28125,
+   "lam": 0.21333333333333332,
+   "best_size": 17
+  },
+  {
+   "generation": 180,
+   "phase": "GAME",
+   "best_fitness": 1.0835568908556286,
+   "val_score": 43.25,
+   "val_fitness": 8297.90625,
+   "lam": 0.21111111111111114,
+   "best_size": 17
+  },
+  {
+   "generation": 181,
+   "phase": "GAME",
+   "best_fitness": 1.0440215510117083,
+   "val_score": 47.40625,
+   "val_fitness": 9104.375,
+   "lam": 0.2088888888888889,
+   "best_size": 19
+  },
+  {
+   "generation": 182,
+   "phase": "GAME",
+   "best_fitness": 1.0797514853729782,
+   "val_score": 50.34375,
+   "val_fitness": 9652.84375,
+   "lam": 0.20666666666666667,
+   "best_size": 19
+  },
+  {
+   "generation": 183,
+   "phase": "GAME",
+   "best_fitness": 1.1623748287337778,
+   "val_score": 45.1875,
+   "val_fitness": 8671.8125,
+   "lam": 0.20444444444444443,
+   "best_size": 19
+  },
+  {
+   "generation": 184,
+   "phase": "GAME",
+   "best_fitness": 1.0124333724259202,
+   "val_score": 43.15625,
+   "val_fitness": 8295.375,
+   "lam": 0.20222222222222225,
+   "best_size": 19
+  },
+  {
+   "generation": 185,
+   "phase": "GAME",
+   "best_fitness": 1.0912301710482335,
+   "val_score": 44.25,
+   "val_fitness": 8500.4375,
+   "lam": 0.2,
+   "best_size": 19
+  },
+  {
+   "generation": 186,
+   "phase": "GAME",
+   "best_fitness": 1.0086940059971032,
+   "val_score": 50.28125,
+   "val_fitness": 9640.96875,
+   "lam": 0.19777777777777777,
+   "best_size": 19
+  },
+  {
+   "generation": 187,
+   "phase": "GAME",
+   "best_fitness": 1.0288415765890144,
+   "val_score": 45.09375,
+   "val_fitness": 8666.40625,
+   "lam": 0.19555555555555554,
+   "best_size": 19
+  },
+  {
+   "generation": 188,
+   "phase": "GAME",
+   "best_fitness": 0.9685831904782665,
+   "val_score": 46.65625,
+   "val_fitness": 8963.34375,
+   "lam": 0.19333333333333336,
+   "best_size": 21
+  },
+  {
+   "generation": 189,
+   "phase": "GAME",
+   "best_fitness": 1.0868970440772552,
+   "val_score": 43.28125,
+   "val_fitness": 8307.4375,
+   "lam": 0.19111111111111112,
+   "best_size": 21
+  },
+  {
+   "generation": 190,
+   "phase": "GAME",
+   "best_fitness": 1.0661787756802448,
+   "val_score": 45.25,
+   "val_fitness": 8696.625,
+   "lam": 0.18888888888888888,
+   "best_size": 21
+  },
+  {
+   "generation": 191,
+   "phase": "GAME",
+   "best_fitness": 1.0321949917891033,
+   "val_score": 45.40625,
+   "val_fitness": 8718.5,
+   "lam": 0.18666666666666665,
+   "best_size": 21
+  },
+  {
+   "generation": 192,
+   "phase": "GAME",
+   "best_fitness": 0.9719712093027763,
+   "val_score": 45.90625,
+   "val_fitness": 8821.5,
+   "lam": 0.18444444444444447,
+   "best_size": 21
+  },
+  {
+   "generation": 193,
+   "phase": "GAME",
+   "best_fitness": 0.9927614031671294,
+   "val_score": 47.15625,
+   "val_fitness": 9046.9375,
+   "lam": 0.18222222222222223,
+   "best_size": 19
+  },
+  {
+   "generation": 194,
+   "phase": "GAME",
+   "best_fitness": 1.0307510845649677,
+   "val_score": 47.625,
+   "val_fitness": 9127.96875,
+   "lam": 0.18,
+   "best_size": 19
+  },
+  {
+   "generation": 195,
+   "phase": "GAME",
+   "best_fitness": 0.7932014217688063,
+   "val_score": 35.84375,
+   "val_fitness": 6900.34375,
+   "lam": 0.17777777777777776,
+   "best_size": 21
+  },
+  {
+   "generation": 196,
+   "phase": "GAME",
+   "best_fitness": 1.0392546916432934,
+   "val_score": 48.15625,
+   "val_fitness": 9242.78125,
+   "lam": 0.17555555555555558,
+   "best_size": 21
+  },
+  {
+   "generation": 197,
+   "phase": "GAME",
+   "best_fitness": 1.057813600732441,
+   "val_score": 46.71875,
+   "val_fitness": 8973.65625,
+   "lam": 0.17333333333333334,
+   "best_size": 15
+  },
+  {
+   "generation": 198,
+   "phase": "GAME",
+   "best_fitness": 1.0536022505607145,
+   "val_score": 48.34375,
+   "val_fitness": 9266.0,
+   "lam": 0.1711111111111111,
+   "best_size": 21
+  },
+  {
+   "generation": 199,
+   "phase": "GAME",
+   "best_fitness": 1.0510329213836933,
+   "val_score": 46.625,
+   "val_fitness": 8947.46875,
+   "lam": 0.16888888888888887,
+   "best_size": 21
+  },
+  {
+   "generation": 200,
+   "phase": "GAME",
+   "best_fitness": 1.0728944136838585,
+   "val_score": 44.8125,
+   "val_fitness": 8601.71875,
+   "lam": 0.16666666666666669,
+   "best_size": 19
+  },
+  {
+   "generation": 201,
+   "phase": "GAME",
+   "best_fitness": 1.0202372486957028,
+   "val_score": 41.3125,
+   "val_fitness": 7942.8125,
+   "lam": 0.16444444444444445,
+   "best_size": 21
+  },
+  {
+   "generation": 202,
+   "phase": "GAME",
+   "best_fitness": 1.0512041294269814,
+   "val_score": 45.375,
+   "val_fitness": 8716.40625,
+   "lam": 0.1622222222222222,
+   "best_size": 21
+  },
+  {
+   "generation": 203,
+   "phase": "GAME",
+   "best_fitness": 1.0158220194445655,
+   "val_score": 48.09375,
+   "val_fitness": 9218.78125,
+   "lam": 0.15999999999999998,
+   "best_size": 21
+  },
+  {
+   "generation": 204,
+   "phase": "GAME",
+   "best_fitness": 1.0645584624551307,
+   "val_score": 48.1875,
+   "val_fitness": 9235.4375,
+   "lam": 0.1577777777777778,
+   "best_size": 21
+  },
+  {
+   "generation": 205,
+   "phase": "GAME",
+   "best_fitness": 1.0419070153512278,
+   "val_score": 48.0625,
+   "val_fitness": 9220.875,
+   "lam": 0.15555555555555556,
+   "best_size": 21
+  },
+  {
+   "generation": 206,
+   "phase": "GAME",
+   "best_fitness": 0.9826653391172923,
+   "val_score": 45.65625,
+   "val_fitness": 8773.84375,
+   "lam": 0.15333333333333332,
+   "best_size": 21
+  },
+  {
+   "generation": 207,
+   "phase": "GAME",
+   "best_fitness": 0.9846173248463183,
+   "val_score": 47.25,
+   "val_fitness": 9052.78125,
+   "lam": 0.15111111111111108,
+   "best_size": 19
+  },
+  {
+   "generation": 208,
+   "phase": "GAME",
+   "best_fitness": 1.0626530575537827,
+   "val_score": 50.0625,
+   "val_fitness": 9596.28125,
+   "lam": 0.1488888888888889,
+   "best_size": 19
+  },
+  {
+   "generation": 209,
+   "phase": "GAME",
+   "best_fitness": 0.9869723863917106,
+   "val_score": 48.96875,
+   "val_fitness": 9387.03125,
+   "lam": 0.14666666666666667,
+   "best_size": 21
+  },
+  {
+   "generation": 210,
+   "phase": "GAME",
+   "best_fitness": 1.0113811539337219,
+   "val_score": 45.71875,
+   "val_fitness": 8780.75,
+   "lam": 0.14444444444444443,
+   "best_size": 21
+  },
+  {
+   "generation": 211,
+   "phase": "GAME",
+   "best_fitness": 1.0590010030373052,
+   "val_score": 47.25,
+   "val_fitness": 9052.78125,
+   "lam": 0.14222222222222225,
+   "best_size": 19
+  },
+  {
+   "generation": 212,
+   "phase": "GAME",
+   "best_fitness": 1.0378264957637588,
+   "val_score": 46.0625,
+   "val_fitness": 8855.15625,
+   "lam": 0.14,
+   "best_size": 17
+  },
+  {
+   "generation": 213,
+   "phase": "GAME",
+   "best_fitness": 0.9542966966521825,
+   "val_score": 47.90625,
+   "val_fitness": 9195.03125,
+   "lam": 0.13777777777777778,
+   "best_size": 21
+  },
+  {
+   "generation": 214,
+   "phase": "GAME",
+   "best_fitness": 0.9602829230307169,
+   "val_score": 48.53125,
+   "val_fitness": 9302.46875,
+   "lam": 0.13555555555555554,
+   "best_size": 21
+  },
+  {
+   "generation": 215,
+   "phase": "GAME",
+   "best_fitness": 0.9835865065178533,
+   "val_score": 49.0,
+   "val_fitness": 9397.8125,
+   "lam": 0.13333333333333336,
+   "best_size": 21
+  },
+  {
+   "generation": 216,
+   "phase": "GAME",
+   "best_fitness": 0.9160752017845983,
+   "val_score": 41.21875,
+   "val_fitness": 7921.03125,
+   "lam": 0.13111111111111112,
+   "best_size": 21
+  },
+  {
+   "generation": 217,
+   "phase": "GAME",
+   "best_fitness": 0.8764435110665446,
+   "val_score": 46.3125,
+   "val_fitness": 8894.125,
+   "lam": 0.1288888888888889,
+   "best_size": 21
+  },
+  {
+   "generation": 218,
+   "phase": "GAME",
+   "best_fitness": 0.959089800613274,
+   "val_score": 44.8125,
+   "val_fitness": 8611.125,
+   "lam": 0.12666666666666665,
+   "best_size": 21
+  },
+  {
+   "generation": 219,
+   "phase": "GAME",
+   "best_fitness": 1.044763822741519,
+   "val_score": 49.5,
+   "val_fitness": 9501.75,
+   "lam": 0.12444444444444447,
+   "best_size": 21
+  },
+  {
+   "generation": 220,
+   "phase": "GAME",
+   "best_fitness": 0.9393795786041959,
+   "val_score": 46.625,
+   "val_fitness": 8947.46875,
+   "lam": 0.12222222222222223,
+   "best_size": 21
+  },
+  {
+   "generation": 221,
+   "phase": "GAME",
+   "best_fitness": 1.0444826795134499,
+   "val_score": 48.6875,
+   "val_fitness": 9341.5,
+   "lam": 0.12,
+   "best_size": 21
+  },
+  {
+   "generation": 222,
+   "phase": "GAME",
+   "best_fitness": 0.9350642012662703,
+   "val_score": 47.875,
+   "val_fitness": 9182.15625,
+   "lam": 0.11777777777777776,
+   "best_size": 21
+  },
+  {
+   "generation": 223,
+   "phase": "GAME",
+   "best_fitness": 1.076144103607466,
+   "val_score": 48.6875,
+   "val_fitness": 9341.5,
+   "lam": 0.11555555555555558,
+   "best_size": 21
+  },
+  {
+   "generation": 224,
+   "phase": "GAME",
+   "best_fitness": 0.9747167003822064,
+   "val_score": 45.21875,
+   "val_fitness": 8683.03125,
+   "lam": 0.11333333333333334,
+   "best_size": 21
+  },
+  {
+   "generation": 225,
+   "phase": "GAME",
+   "best_fitness": 0.9689849636443786,
+   "val_score": 48.3125,
+   "val_fitness": 9269.90625,
+   "lam": 0.1111111111111111,
+   "best_size": 21
+  },
+  {
+   "generation": 226,
+   "phase": "GAME",
+   "best_fitness": 1.086287138781106,
+   "val_score": 46.71875,
+   "val_fitness": 8955.21875,
+   "lam": 0.10888888888888887,
+   "best_size": 21
+  },
+  {
+   "generation": 227,
+   "phase": "GAME",
+   "best_fitness": 0.9847648698609233,
+   "val_score": 46.625,
+   "val_fitness": 8947.46875,
+   "lam": 0.10666666666666669,
+   "best_size": 21
+  },
+  {
+   "generation": 228,
+   "phase": "GAME",
+   "best_fitness": 0.8913405313588428,
+   "val_score": 47.53125,
+   "val_fitness": 9130.0625,
+   "lam": 0.10444444444444445,
+   "best_size": 19
+  },
+  {
+   "generation": 229,
+   "phase": "GAME",
+   "best_fitness": 0.9374387773272683,
+   "val_score": 51.03125,
+   "val_fitness": 9785.0625,
+   "lam": 0.10222222222222221,
+   "best_size": 21
+  },
+  {
+   "generation": 230,
+   "phase": "GAME",
+   "best_fitness": 1.006308397639912,
+   "val_score": 46.625,
+   "val_fitness": 8947.46875,
+   "lam": 0.09999999999999998,
+   "best_size": 21
+  },
+  {
+   "generation": 231,
+   "phase": "GAME",
+   "best_fitness": 0.9358936023794646,
+   "val_score": 47.0,
+   "val_fitness": 9033.28125,
+   "lam": 0.0977777777777778,
+   "best_size": 21
+  },
+  {
+   "generation": 232,
+   "phase": "GAME",
+   "best_fitness": 0.9713253252144762,
+   "val_score": 48.875,
+   "val_fitness": 9382.84375,
+   "lam": 0.09555555555555556,
+   "best_size": 19
+  },
+  {
+   "generation": 233,
+   "phase": "GAME",
+   "best_fitness": 1.0226758968769527,
+   "val_score": 45.84375,
+   "val_fitness": 8807.40625,
+   "lam": 0.09333333333333332,
+   "best_size": 21
+  },
+  {
+   "generation": 234,
+   "phase": "GAME",
+   "best_fitness": 0.9505288276583685,
+   "val_score": 47.03125,
+   "val_fitness": 9027.375,
+   "lam": 0.09111111111111109,
+   "best_size": 19
+  },
+  {
+   "generation": 235,
+   "phase": "GAME",
+   "best_fitness": 0.9271794737275532,
+   "val_score": 47.71875,
+   "val_fitness": 9152.65625,
+   "lam": 0.0888888888888889,
+   "best_size": 19
+  },
+  {
+   "generation": 236,
+   "phase": "GAME",
+   "best_fitness": 0.8938764464983795,
+   "val_score": 47.71875,
+   "val_fitness": 9152.65625,
+   "lam": 0.08666666666666667,
+   "best_size": 19
+  },
+  {
+   "generation": 237,
+   "phase": "GAME",
+   "best_fitness": 0.9816045265049677,
+   "val_score": 44.125,
+   "val_fitness": 8474.65625,
+   "lam": 0.08444444444444443,
+   "best_size": 21
+  },
+  {
+   "generation": 238,
+   "phase": "GAME",
+   "best_fitness": 0.7902136895263838,
+   "val_score": 46.71875,
+   "val_fitness": 8955.0,
+   "lam": 0.0822222222222222,
+   "best_size": 19
+  },
+  {
+   "generation": 239,
+   "phase": "GAME",
+   "best_fitness": 0.9748278231678075,
+   "val_score": 45.375,
+   "val_fitness": 8721.625,
+   "lam": 0.08000000000000002,
+   "best_size": 21
+  },
+  {
+   "generation": 240,
+   "phase": "GAME",
+   "best_fitness": 0.9727370107976924,
+   "val_score": 46.5,
+   "val_fitness": 8938.84375,
+   "lam": 0.07777777777777778,
+   "best_size": 21
+  },
+  {
+   "generation": 241,
+   "phase": "GAME",
+   "best_fitness": 1.0122022110805928,
+   "val_score": 47.8125,
+   "val_fitness": 9172.875,
+   "lam": 0.07555555555555554,
+   "best_size": 21
+  },
+  {
+   "generation": 242,
+   "phase": "GAME",
+   "best_fitness": 0.9843817244335935,
+   "val_score": 42.09375,
+   "val_fitness": 8087.65625,
+   "lam": 0.0733333333333333,
+   "best_size": 19
+  },
+  {
+   "generation": 243,
+   "phase": "GAME",
+   "best_fitness": 0.9007815106111912,
+   "val_score": 46.40625,
+   "val_fitness": 8900.84375,
+   "lam": 0.07111111111111112,
+   "best_size": 21
+  },
+  {
+   "generation": 244,
+   "phase": "GAME",
+   "best_fitness": 0.9950237107439217,
+   "val_score": 47.0625,
+   "val_fitness": 9033.21875,
+   "lam": 0.06888888888888889,
+   "best_size": 21
+  },
+  {
+   "generation": 245,
+   "phase": "GAME",
+   "best_fitness": 0.959106507680458,
+   "val_score": 46.90625,
+   "val_fitness": 9012.09375,
+   "lam": 0.06666666666666665,
+   "best_size": 19
+  },
+  {
+   "generation": 246,
+   "phase": "GAME",
+   "best_fitness": 0.9423819571967661,
+   "val_score": 48.40625,
+   "val_fitness": 9279.1875,
+   "lam": 0.06444444444444447,
+   "best_size": 19
+  },
+  {
+   "generation": 247,
+   "phase": "GAME",
+   "best_fitness": 1.041378008845485,
+   "val_score": 48.21875,
+   "val_fitness": 9245.8125,
+   "lam": 0.062222222222222234,
+   "best_size": 19
+  },
+  {
+   "generation": 248,
+   "phase": "GAME",
+   "best_fitness": 0.9285387116885382,
+   "val_score": 47.1875,
+   "val_fitness": 9058.78125,
+   "lam": 0.06,
+   "best_size": 21
+  },
+  {
+   "generation": 249,
+   "phase": "GAME",
+   "best_fitness": 0.9029247390678815,
+   "val_score": 48.84375,
+   "val_fitness": 9365.5,
+   "lam": 0.05777777777777776,
+   "best_size": 21
+  },
+  {
+   "generation": 250,
+   "phase": "GAME",
+   "best_fitness": 0.8948781602263206,
+   "val_score": 46.59375,
+   "val_fitness": 8930.75,
+   "lam": 0.05555555555555558,
+   "best_size": 21
+  },
+  {
+   "generation": 251,
+   "phase": "GAME",
+   "best_fitness": 0.9267267259595123,
+   "val_score": 46.28125,
+   "val_fitness": 8884.59375,
+   "lam": 0.053333333333333344,
+   "best_size": 21
+  },
+  {
+   "generation": 252,
+   "phase": "GAME",
+   "best_fitness": 0.8927238212398212,
+   "val_score": 47.21875,
+   "val_fitness": 9066.71875,
+   "lam": 0.05111111111111111,
+   "best_size": 21
+  },
+  {
+   "generation": 253,
+   "phase": "GAME",
+   "best_fitness": 0.9198409575019497,
+   "val_score": 48.21875,
+   "val_fitness": 9255.34375,
+   "lam": 0.04888888888888887,
+   "best_size": 21
+  },
+  {
+   "generation": 254,
+   "phase": "GAME",
+   "best_fitness": 1.0174696310182965,
+   "val_score": 48.21875,
+   "val_fitness": 9255.34375,
+   "lam": 0.04666666666666669,
+   "best_size": 21
+  },
+  {
+   "generation": 255,
+   "phase": "GAME",
+   "best_fitness": 0.9342123744750114,
+   "val_score": 47.40625,
+   "val_fitness": 9098.28125,
+   "lam": 0.04444444444444445,
+   "best_size": 21
+  },
+  {
+   "generation": 256,
+   "phase": "GAME",
+   "best_fitness": 0.868088987080554,
+   "val_score": 46.40625,
+   "val_fitness": 8909.03125,
+   "lam": 0.04222222222222222,
+   "best_size": 21
+  },
+  {
+   "generation": 257,
+   "phase": "GAME",
+   "best_fitness": 0.9168085957187078,
+   "val_score": 47.125,
+   "val_fitness": 9036.09375,
+   "lam": 0.03999999999999998,
+   "best_size": 19
+  },
+  {
+   "generation": 258,
+   "phase": "GAME",
+   "best_fitness": 0.942066191887925,
+   "val_score": 48.40625,
+   "val_fitness": 9296.0,
+   "lam": 0.0377777777777778,
+   "best_size": 21
+  },
+  {
+   "generation": 259,
+   "phase": "GAME",
+   "best_fitness": 0.7046163804236726,
+   "val_score": 39.5625,
+   "val_fitness": 7634.78125,
+   "lam": 0.03555555555555556,
+   "best_size": 19
+  },
+  {
+   "generation": 260,
+   "phase": "GAME",
+   "best_fitness": 0.9573464053712344,
+   "val_score": 43.4375,
+   "val_fitness": 8339.71875,
+   "lam": 0.033333333333333326,
+   "best_size": 21
+  },
+  {
+   "generation": 261,
+   "phase": "GAME",
+   "best_fitness": 0.9225465588350701,
+   "val_score": 46.84375,
+   "val_fitness": 8996.8125,
+   "lam": 0.03111111111111109,
+   "best_size": 21
+  },
+  {
+   "generation": 262,
+   "phase": "GAME",
+   "best_fitness": 0.9465885391870485,
+   "val_score": 43.71875,
+   "val_fitness": 8388.03125,
+   "lam": 0.02888888888888891,
+   "best_size": 21
+  },
+  {
+   "generation": 263,
+   "phase": "GAME",
+   "best_fitness": 0.9469973658281379,
+   "val_score": 46.625,
+   "val_fitness": 8947.46875,
+   "lam": 0.026666666666666672,
+   "best_size": 21
+  },
+  {
+   "generation": 264,
+   "phase": "GAME",
+   "best_fitness": 0.9796872811517537,
+   "val_score": 49.21875,
+   "val_fitness": 9441.375,
+   "lam": 0.024444444444444435,
+   "best_size": 21
+  },
+  {
+   "generation": 265,
+   "phase": "GAME",
+   "best_fitness": 0.9102461631618974,
+   "val_score": 46.0625,
+   "val_fitness": 8854.375,
+   "lam": 0.0222222222222222,
+   "best_size": 21
+  },
+  {
+   "generation": 266,
+   "phase": "GAME",
+   "best_fitness": 0.9642001906671899,
+   "val_score": 46.90625,
+   "val_fitness": 9009.0,
+   "lam": 0.020000000000000018,
+   "best_size": 21
+  },
+  {
+   "generation": 267,
+   "phase": "GAME",
+   "best_fitness": 0.9065002400778946,
+   "val_score": 48.625,
+   "val_fitness": 9331.75,
+   "lam": 0.01777777777777778,
+   "best_size": 21
+  },
+  {
+   "generation": 268,
+   "phase": "GAME",
+   "best_fitness": 0.933843353146057,
+   "val_score": 45.34375,
+   "val_fitness": 8698.0625,
+   "lam": 0.015555555555555545,
+   "best_size": 21
+  },
+  {
+   "generation": 269,
+   "phase": "GAME",
+   "best_fitness": 0.9406433105172138,
+   "val_score": 47.25,
+   "val_fitness": 9076.71875,
+   "lam": 0.013333333333333308,
+   "best_size": 15
+  },
+  {
+   "generation": 270,
+   "phase": "GAME",
+   "best_fitness": 0.8727912039257288,
+   "val_score": 47.34375,
+   "val_fitness": 9086.1875,
+   "lam": 0.011111111111111127,
+   "best_size": 21
+  },
+  {
+   "generation": 271,
+   "phase": "GAME",
+   "best_fitness": 0.8712146597685448,
+   "val_score": 46.96875,
+   "val_fitness": 9009.25,
+   "lam": 0.00888888888888889,
+   "best_size": 21
+  },
+  {
+   "generation": 272,
+   "phase": "GAME",
+   "best_fitness": 0.9031172034994406,
+   "val_score": 49.90625,
+   "val_fitness": 9562.6875,
+   "lam": 0.006666666666666654,
+   "best_size": 19
+  },
+  {
+   "generation": 273,
+   "phase": "GAME",
+   "best_fitness": 0.8792888231048329,
+   "val_score": 45.3125,
+   "val_fitness": 8691.8125,
+   "lam": 0.0044444444444444176,
+   "best_size": 21
+  },
+  {
+   "generation": 274,
+   "phase": "GAME",
+   "best_fitness": 0.9124876725136,
+   "val_score": 47.75,
+   "val_fitness": 9171.8125,
+   "lam": 0.0022222222222222365,
+   "best_size": 21
+  },
+  {
+   "generation": 275,
+   "phase": "GAME",
+   "best_fitness": 10674.166666666666,
+   "val_score": 49.90625,
+   "val_fitness": 9562.6875,
+   "lam": 0.0,
+   "best_size": 19
+  },
+  {
+   "generation": 276,
+   "phase": "GAME",
+   "best_fitness": 10676.833333333332,
+   "val_score": 44.90625,
+   "val_fitness": 8626.46875,
+   "lam": 0.0,
+   "best_size": 17
+  },
+  {
+   "generation": 277,
+   "phase": "GAME",
+   "best_fitness": 9808.166666666668,
+   "val_score": 46.78125,
+   "val_fitness": 8984.90625,
+   "lam": 0.0,
+   "best_size": 15
+  },
+  {
+   "generation": 278,
+   "phase": "GAME",
+   "best_fitness": 9768.166666666668,
+   "val_score": 47.53125,
+   "val_fitness": 9114.59375,
+   "lam": 0.0,
+   "best_size": 21
+  },
+  {
+   "generation": 279,
+   "phase": "GAME",
+   "best_fitness": 9387.833333333332,
+   "val_score": 48.125,
+   "val_fitness": 9240.53125,
+   "lam": 0.0,
+   "best_size": 19
+  },
+  {
+   "generation": 280,
+   "phase": "GAME",
+   "best_fitness": 9450.833333333334,
+   "val_score": 44.03125,
+   "val_fitness": 8453.4375,
+   "lam": 0.0,
+   "best_size": 21
+  },
+  {
+   "generation": 281,
+   "phase": "GAME",
+   "best_fitness": 9010.5,
+   "val_score": 45.0625,
+   "val_fitness": 8655.8125,
+   "lam": 0.0,
+   "best_size": 15
+  },
+  {
+   "generation": 282,
+   "phase": "GAME",
+   "best_fitness": 9859.833333333334,
+   "val_score": 46.96875,
+   "val_fitness": 9021.21875,
+   "lam": 0.0,
+   "best_size": 21
+  },
+  {
+   "generation": 283,
+   "phase": "GAME",
+   "best_fitness": 10872.5,
+   "val_score": 47.59375,
+   "val_fitness": 9128.28125,
+   "lam": 0.0,
+   "best_size": 21
+  },
+  {
+   "generation": 284,
+   "phase": "GAME",
+   "best_fitness": 10104.166666666666,
+   "val_score": 45.5,
+   "val_fitness": 8742.84375,
+   "lam": 0.0,
+   "best_size": 21
+  },
+  {
+   "generation": 285,
+   "phase": "GAME",
+   "best_fitness": 11568.166666666668,
+   "val_score": 46.09375,
+   "val_fitness": 8851.90625,
+   "lam": 0.0,
+   "best_size": 19
+  },
+  {
+   "generation": 286,
+   "phase": "GAME",
+   "best_fitness": 9983.166666666668,
+   "val_score": 46.71875,
+   "val_fitness": 8973.65625,
+   "lam": 0.0,
+   "best_size": 15
+  },
+  {
+   "generation": 287,
+   "phase": "GAME",
+   "best_fitness": 10993.166666666668,
+   "val_score": 46.59375,
+   "val_fitness": 8948.3125,
+   "lam": 0.0,
+   "best_size": 19
+  },
+  {
+   "generation": 288,
+   "phase": "GAME",
+   "best_fitness": 10213.833333333334,
+   "val_score": 47.3125,
+   "val_fitness": 9088.09375,
+   "lam": 0.0,
+   "best_size": 19
+  },
+  {
+   "generation": 289,
+   "phase": "GAME",
+   "best_fitness": 9957.5,
+   "val_score": 47.40625,
+   "val_fitness": 9093.9375,
+   "lam": 0.0,
+   "best_size": 19
+  },
+  {
+   "generation": 290,
+   "phase": "GAME",
+   "best_fitness": 11883.166666666668,
+   "val_score": 48.84375,
+   "val_fitness": 9364.4375,
+   "lam": 0.0,
+   "best_size": 21
+  },
+  {
+   "generation": 291,
+   "phase": "GAME",
+   "best_fitness": 10441.833333333332,
+   "val_score": 46.625,
+   "val_fitness": 8947.46875,
+   "lam": 0.0,
+   "best_size": 21
+  },
+  {
+   "generation": 292,
+   "phase": "GAME",
+   "best_fitness": 9580.833333333332,
+   "val_score": 45.28125,
+   "val_fitness": 8685.3125,
+   "lam": 0.0,
+   "best_size": 21
+  },
+  {
+   "generation": 293,
+   "phase": "GAME",
+   "best_fitness": 10973.833333333334,
+   "val_score": 47.9375,
+   "val_fitness": 9190.09375,
+   "lam": 0.0,
+   "best_size": 21
+  },
+  {
+   "generation": 294,
+   "phase": "GAME",
+   "best_fitness": 10744.5,
+   "val_score": 46.1875,
+   "val_fitness": 8866.4375,
+   "lam": 0.0,
+   "best_size": 21
+  },
+  {
+   "generation": 295,
+   "phase": "GAME",
+   "best_fitness": 9957.833333333332,
+   "val_score": 47.15625,
+   "val_fitness": 9058.09375,
+   "lam": 0.0,
+   "best_size": 21
+  },
+  {
+   "generation": 296,
+   "phase": "GAME",
+   "best_fitness": 10737.5,
+   "val_score": 48.40625,
+   "val_fitness": 9281.53125,
+   "lam": 0.0,
+   "best_size": 21
+  },
+  {
+   "generation": 297,
+   "phase": "GAME",
+   "best_fitness": 10616.5,
+   "val_score": 47.34375,
+   "val_fitness": 9084.03125,
+   "lam": 0.0,
+   "best_size": 19
+  },
+  {
+   "generation": 298,
+   "phase": "GAME",
+   "best_fitness": 10163.5,
+   "val_score": 48.125,
+   "val_fitness": 9231.375,
+   "lam": 0.0,
+   "best_size": 21
+  },
+  {
+   "generation": 299,
+   "phase": "GAME",
+   "best_fitness": 9701.5,
+   "val_score": 47.9375,
+   "val_fitness": 9196.40625,
+   "lam": 0.0,
+   "best_size": 21
+  },
+  {
+   "generation": 300,
+   "phase": "GAME",
+   "best_fitness": 9260.833333333334,
+   "val_score": 46.71875,
+   "val_fitness": 8975.28125,
+   "lam": 0.0,
+   "best_size": 17
+  },
+  {
+   "generation": 301,
+   "phase": "GAME",
+   "best_fitness": 10593.166666666668,
+   "val_score": 47.9375,
+   "val_fitness": 9196.40625,
+   "lam": 0.0,
+   "best_size": 21
+  },
+  {
+   "generation": 302,
+   "phase": "GAME",
+   "best_fitness": 8311.5,
+   "val_score": 48.21875,
+   "val_fitness": 9245.8125,
+   "lam": 0.0,
+   "best_size": 19
+  },
+  {
+   "generation": 303,
+   "phase": "GAME",
+   "best_fitness": 10993.5,
+   "val_score": 49.9375,
+   "val_fitness": 9574.96875,
+   "lam": 0.0,
+   "best_size": 21
+  },
+  {
+   "generation": 304,
+   "phase": "GAME",
+   "best_fitness": 10555.166666666668,
+   "val_score": 46.71875,
+   "val_fitness": 8973.65625,
+   "lam": 0.0,
+   "best_size": 15
+  },
+  {
+   "generation": 305,
+   "phase": "GAME",
+   "best_fitness": 10995.833333333334,
+   "val_score": 48.5625,
+   "val_fitness": 9313.53125,
+   "lam": 0.0,
+   "best_size": 21
+  },
+  {
+   "generation": 306,
+   "phase": "GAME",
+   "best_fitness": 10717.5,
+   "val_score": 42.09375,
+   "val_fitness": 8087.65625,
+   "lam": 0.0,
+   "best_size": 19
+  },
+  {
+   "generation": 307,
+   "phase": "GAME",
+   "best_fitness": 9540.5,
+   "val_score": 45.65625,
+   "val_fitness": 8771.5,
+   "lam": 0.0,
+   "best_size": 21
+  },
+  {
+   "generation": 308,
+   "phase": "GAME",
+   "best_fitness": 10864.166666666666,
+   "val_score": 46.875,
+   "val_fitness": 8995.0625,
+   "lam": 0.0,
+   "best_size": 21
+  },
+  {
+   "generation": 309,
+   "phase": "GAME",
+   "best_fitness": 10554.166666666668,
+   "val_score": 46.09375,
+   "val_fitness": 8854.5625,
+   "lam": 0.0,
+   "best_size": 15
+  },
+  {
+   "generation": 310,
+   "phase": "GAME",
+   "best_fitness": 10945.833333333334,
+   "val_score": 46.03125,
+   "val_fitness": 8847.03125,
+   "lam": 0.0,
+   "best_size": 19
+  },
+  {
+   "generation": 311,
+   "phase": "GAME",
+   "best_fitness": 11693.833333333332,
+   "val_score": 45.5,
+   "val_fitness": 8733.25,
+   "lam": 0.0,
+   "best_size": 21
+  },
+  {
+   "generation": 312,
+   "phase": "GAME",
+   "best_fitness": 10188.5,
+   "val_score": 47.21875,
+   "val_fitness": 9071.5,
+   "lam": 0.0,
+   "best_size": 19
+  },
+  {
+   "generation": 313,
+   "phase": "GAME",
+   "best_fitness": 10654.833333333332,
+   "val_score": 45.5,
+   "val_fitness": 8733.25,
+   "lam": 0.0,
+   "best_size": 21
+  },
+  {
+   "generation": 314,
+   "phase": "GAME",
+   "best_fitness": 9706.5,
+   "val_score": 48.65625,
+   "val_fitness": 9330.09375,
+   "lam": 0.0,
+   "best_size": 21
+  },
+  {
+   "generation": 315,
+   "phase": "GAME",
+   "best_fitness": 10402.5,
+   "val_score": 47.125,
+   "val_fitness": 9047.1875,
+   "lam": 0.0,
+   "best_size": 21
+  },
+  {
+   "generation": 316,
+   "phase": "GAME",
+   "best_fitness": 9834.166666666668,
+   "val_score": 46.125,
+   "val_fitness": 8864.875,
+   "lam": 0.0,
+   "best_size": 21
+  },
+  {
+   "generation": 317,
+   "phase": "GAME",
+   "best_fitness": 10740.5,
+   "val_score": 47.9375,
+   "val_fitness": 9201.34375,
+   "lam": 0.0,
+   "best_size": 21
+  },
+  {
+   "generation": 318,
+   "phase": "GAME",
+   "best_fitness": 10993.5,
+   "val_score": 47.21875,
+   "val_fitness": 9071.5,
+   "lam": 0.0,
+   "best_size": 19
+  },
+  {
+   "generation": 319,
+   "phase": "GAME",
+   "best_fitness": 10271.833333333332,
+   "val_score": 43.59375,
+   "val_fitness": 8374.625,
+   "lam": 0.0,
+   "best_size": 21
+  },
+  {
+   "generation": 320,
+   "phase": "GAME",
+   "best_fitness": 9640.833333333334,
+   "val_score": 48.40625,
+   "val_fitness": 9295.78125,
+   "lam": 0.0,
+   "best_size": 21
+  },
+  {
+   "generation": 321,
+   "phase": "GAME",
+   "best_fitness": 9895.166666666666,
+   "val_score": 46.96875,
+   "val_fitness": 9010.96875,
+   "lam": 0.0,
+   "best_size": 21
+  },
+  {
+   "generation": 322,
+   "phase": "GAME",
+   "best_fitness": 10530.833333333332,
+   "val_score": 47.8125,
+   "val_fitness": 9185.78125,
+   "lam": 0.0,
+   "best_size": 21
+  },
+  {
+   "generation": 323,
+   "phase": "GAME",
+   "best_fitness": 7272.833333333334,
+   "val_score": 48.28125,
+   "val_fitness": 9270.09375,
+   "lam": 0.0,
+   "best_size": 21
+  },
+  {
+   "generation": 324,
+   "phase": "GAME",
+   "best_fitness": 10490.166666666666,
+   "val_score": 46.9375,
+   "val_fitness": 9012.09375,
+   "lam": 0.0,
+   "best_size": 15
+  },
+  {
+   "generation": 325,
+   "phase": "GAME",
+   "best_fitness": 10428.5,
+   "val_score": 45.15625,
+   "val_fitness": 8673.8125,
+   "lam": 0.0,
+   "best_size": 15
+  },
+  {
+   "generation": 326,
+   "phase": "GAME",
+   "best_fitness": 10615.5,
+   "val_score": 44.0625,
+   "val_fitness": 8463.71875,
+   "lam": 0.0,
+   "best_size": 21
+  },
+  {
+   "generation": 327,
+   "phase": "GAME",
+   "best_fitness": 10679.833333333332,
+   "val_score": 46.625,
+   "val_fitness": 8947.46875,
+   "lam": 0.0,
+   "best_size": 19
+  },
+  {
+   "generation": 328,
+   "phase": "GAME",
+   "best_fitness": 10716.833333333332,
+   "val_score": 47.4375,
+   "val_fitness": 9107.3125,
+   "lam": 0.0,
+   "best_size": 21
+  },
+  {
+   "generation": 329,
+   "phase": "GAME",
+   "best_fitness": 10297.166666666666,
+   "val_score": 41.3125,
+   "val_fitness": 7945.21875,
+   "lam": 0.0,
+   "best_size": 21
+  }
+ ]
+}
