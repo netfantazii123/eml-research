@@ -38,6 +38,21 @@ from policies import POLICIES
 
 # ── state files ──────────────────────────────────────────────────────────────
 
+def replace_retry(src, dst, tries=40):
+    """os.replace that waits out a short-lived lock on dst: on Windows an
+    antivirus scan or the search indexer can hold a just-written file open,
+    and the rename fails with PermissionError. One failed save must not kill
+    a run that has been going for hours."""
+    for i in range(tries):
+        try:
+            os.replace(src, dst)
+            return
+        except PermissionError:
+            if i == tries - 1:
+                raise
+            time.sleep(min(0.05 * 2 ** i, 2.0))
+
+
 def save_state(ckpt_dir, state):
     os.makedirs(ckpt_dir, exist_ok=True)
     cur = os.path.join(ckpt_dir, 'state.pkl')
@@ -47,8 +62,8 @@ def save_state(ckpt_dir, state):
         f.flush()
         os.fsync(f.fileno())
     if os.path.exists(cur):
-        os.replace(cur, os.path.join(ckpt_dir, 'state.prev.pkl'))
-    os.replace(tmp, cur)
+        replace_retry(cur, os.path.join(ckpt_dir, 'state.prev.pkl'))
+    replace_retry(tmp, cur)
     try:                                   # make the rename itself durable
         fd = os.open(ckpt_dir, os.O_RDONLY)
         os.fsync(fd)

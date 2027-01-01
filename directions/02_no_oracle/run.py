@@ -23,7 +23,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 from adapters import TASKS, make_adapter          # noqa: E402
-from engine import METHODS, run_search            # noqa: E402
+from engine import METHODS, run_search, replace_retry  # noqa: E402
 
 
 def variant(method, pm, gm, km=1):
@@ -53,7 +53,7 @@ def write_json_atomic(path, obj):
         json.dump(obj, f, indent=1)
         f.flush()
         os.fsync(f.fileno())
-    os.replace(tmp, path)
+    replace_retry(tmp, path)
 
 
 def main(argv=None):
