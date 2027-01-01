@@ -4,7 +4,7 @@
 cd "$(dirname "$0")/../.."
 D=directions/01_eml_gap
 i=0
-while pgrep -f "queue_run.py|chain.sh" >/dev/null; do
+while pgrep -f "queue_run.py|chain.sh|after_medium.sh" >/dev/null; do
   sleep 600; i=$((i+1))
   mkdir -p /mnt/project-files/directions/01_eml_gap/
   cp -r $D/results $D/ckpt /mnt/project-files/directions/01_eml_gap/ 2>/dev/null

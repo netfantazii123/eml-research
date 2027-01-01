@@ -19,7 +19,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 TASKS = ['dock', 'swingup', 'highway', 'forager']
 ORDER = ['eml', 'classic', 'nooracle_eml', 'nooracle_classic', 'eml_d8',
          'eml_const', 'classic_const', 'eml_mixed', 'eml_mixed_fixed',
-         'classic_mixed', 'eml_const_mixed']
+         'classic_mixed', 'eml_const_mixed', 'classic_const_mixed',
+         'eml_d8_const_mixed', 'nooracle_eml_d8', 'emlodd', 'nooracle_emlodd',
+         'emlodd_const_mixed']
 
 
 def load(kind='medium'):
@@ -61,7 +63,11 @@ def main():
              ('classic_mixed', 'classic'), ('eml_const_mixed', 'eml'),
              ('eml_d8', 'eml'), ('classic', 'eml'),
              ('nooracle_classic', 'nooracle_eml'), ('eml', 'nooracle_eml'),
-             ('classic', 'nooracle_classic'), ('eml_const_mixed', 'classic')]
+             ('classic', 'nooracle_classic'), ('eml_const_mixed', 'classic'),
+             ('classic_const_mixed', 'classic'), ('emlodd', 'eml'),
+             ('nooracle_emlodd', 'nooracle_eml'), ('emlodd', 'classic'),
+             ('emlodd_const_mixed', 'classic'), ('nooracle_eml_d8', 'nooracle_eml'),
+             ('eml_d8_const_mixed', 'eml_const_mixed')]
     print('| A − B | ' + ' | '.join(TASKS) + ' |')
     print('|---|' + '---|' * len(TASKS))
     for a, b in pairs:
