@@ -1,0 +1,181 @@
+diff --git a/directions/04_stability/stab/queue.py b/directions/04_stability/stab/queue.py
+index d417898..ef2adf0 100644
+--- a/directions/04_stability/stab/queue.py
++++ b/directions/04_stability/stab/queue.py
+@@ -45,26 +45,47 @@ def _qdir(path):
+ _alive = pid_alive
+ 
+ 
++def _os_lock(f):
++    """Non-blocking exclusive OS lock on byte 0 of f. The kernel drops it
++    when the process dies (kill, crash, power cut), so a lock can never go
++    stale and there is no take-over step that two workers could race on."""
++    try:
++        if os.name == 'nt':
++            import msvcrt
++            f.seek(0)
++            msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
++        else:
++            import fcntl
++            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
++        return True
++    except OSError:
++        return False
++
++
+ def _try_lock(lock):
++    """An open file holding the OS lock of job `lock`, or None if taken.
++
++    The old scheme (O_EXCL file + pid check + remove when stale) let two
++    workers both judge a lock stale, or read a just-created empty lock as
++    stale, and start the same job twice; it also crashed a worker when the
++    other one removed the file first."""
+     os.makedirs(os.path.dirname(lock), exist_ok=True)
+-    if os.path.exists(lock):
+-        try:
+-            with open(lock) as f:
+-                d = json.load(f)
+-        except Exception:
+-            d = {'host': HOST, 'pid': -1, 't': 0}
+-        if d['host'] == HOST and (_alive(d['pid']) or _alive(d.get('child', -1))):
+-            return False
+-        if d['host'] != HOST and time.time() - d['t'] < 6 * 3600:
+-            return False
+-        os.remove(lock)
+-    try:
+-        fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+-    except FileExistsError:
++    f = open(lock, 'a+')
++    if not _os_lock(f):
++        f.close()
++        return None
++    return f
++
++
++def _locked(lock):
++    """Is job `lock` running now (its lock held by a live process)?"""
++    if not os.path.exists(lock):
+         return False
+-    with os.fdopen(fd, 'w') as f:
+-        json.dump({'pid': os.getpid(), 'host': HOST, 't': time.time()}, f)
+-    return True
++    f = _try_lock(lock)
++    if f is None:
++        return True
++    f.close()
++    return False
+ 
+ 
+ def _cmd(line):
+@@ -90,7 +111,11 @@ def worker(path, wid):
+             if nf >= 3:
+                 continue
+             lock = os.path.join(q, 'locks', str(n))
+-            if not _try_lock(lock):
++            lk = _try_lock(lock)
++            if lk is None:
++                continue
++            if os.path.exists(os.path.join(q, 'done', str(n))):
++                lk.close()              # finished while we were looking
+                 continue
+             ran = True
+             with open(os.path.join(logs, f'{n}.log'), 'a') as log:
+@@ -98,9 +123,6 @@ def worker(path, wid):
+                 log.flush()
+                 ch = subprocess.Popen(_cmd(line), cwd=HERE, stdout=log,
+                                       stderr=subprocess.STDOUT)
+-                with open(lock, 'w') as f:
+-                    json.dump({'pid': os.getpid(), 'child': ch.pid,
+-                               'host': HOST, 't': time.time()}, f)
+                 rc = ch.wait()
+             mark = 'done' if rc == 0 else 'fail'
+             os.makedirs(os.path.join(q, mark), exist_ok=True)
+@@ -108,7 +130,7 @@ def worker(path, wid):
+                 open(os.path.join(q, 'done', str(n)), 'w').write(time.ctime())
+             else:
+                 open(fails, 'w').write(str(nf + 1))
+-            os.remove(lock)
++            lk.close()                  # releases the OS lock
+             break                       # re-read the jobs file (it may grow)
+         if not ran:
+             return
+@@ -118,7 +140,7 @@ def status(path):
+     q = _qdir(path)
+     jobs = _jobs(path)
+     d = sum(os.path.exists(os.path.join(q, 'done', str(n))) for n in range(len(jobs)))
+-    r = len(os.listdir(os.path.join(q, 'locks'))) if os.path.isdir(os.path.join(q, 'locks')) else 0
++    r = sum(_locked(os.path.join(q, 'locks', str(n))) for n in range(len(jobs)))
+     fl = os.listdir(os.path.join(q, 'fail')) if os.path.isdir(os.path.join(q, 'fail')) else []
+     print(f'{path}: {d}/{len(jobs)} done, {r} running, failed {sorted(fl)}')
+ 
+diff --git a/emlcore/checkpoint.py b/emlcore/checkpoint.py
+index 46647f1..b163160 100644
+--- a/emlcore/checkpoint.py
++++ b/emlcore/checkpoint.py
+@@ -54,7 +54,28 @@ def atomic_write_json(path: str, obj) -> None:
+     tmp = path + '.tmp'
+     with open(tmp, 'w', encoding='utf-8') as f:
+         json.dump(obj, f, ensure_ascii=False)
+-    os.replace(tmp, path)
++        # Without fsync the rename can reach the disk before the data does, and
++        # after a power cut the "atomic" file is empty or full of zeros.
++        f.flush()
++        os.fsync(f.fileno())
++    replace_retry(tmp, path)
++
++
++def replace_retry(src: str, dst: str, tries: int = 40) -> None:
++    """
++    os.replace that waits out a short-lived lock on dst. On Windows an
++    antivirus scan or the search indexer can hold a just-written file open for
++    a moment, and the rename then fails with PermissionError (WinError 5/32);
++    one failed save must not kill a run that has been going for hours.
++    """
++    for i in range(tries):
++        try:
++            os.replace(src, dst)
++            return
++        except PermissionError:
++            if i == tries - 1:
++                raise
++            time.sleep(min(0.05 * (i + 1), 0.5))
+ 
+ 
+ def read_json(path: str):
+@@ -387,12 +408,24 @@ class RunCheckpointer:
+ 
+ # ── Finding and loading a resume point ────────────────────────────────────────
+ 
++def _readable(path: str) -> bool:
++    """A state file that parses. A power cut can leave a damaged one behind."""
++    try:
++        read_json(path)
++        return True
++    except (OSError, ValueError):
++        return False
++
++
+ def list_points(directory: str) -> list[dict]:
+     """Every state a run can be resumed from: [{'generation','kind','path'}]."""
+     out = []
+     for kind in ('snapshots', 'best'):
+         for p in glob.glob(os.path.join(directory, kind, 'gen_*.json')):
+-            gen = int(os.path.basename(p)[4:10])
++            try:
++                gen = int(os.path.basename(p)[4:10])
++            except ValueError:
++                continue
+             out.append({'generation': gen, 'kind': kind.rstrip('s'), 'path': p})
+     latest = os.path.join(directory, 'latest.json')
+     if os.path.exists(latest):
+@@ -417,7 +450,9 @@ def resolve_point(source: str, point='latest') -> str:
+         return source
+     if not os.path.isdir(source):
+         raise FileNotFoundError(f"no checkpoint at {source}")
+-    points = list_points(source)
++    # Unreadable states (damaged by a power cut) are skipped: the newest good
++    # one is used instead. Checking every file is cheap next to a generation.
++    points = [p for p in list_points(source) if _readable(p['path'])]
+     if not points:
+         raise FileNotFoundError(f"{source} holds no saved states")
+     if point in (None, 'latest'):
