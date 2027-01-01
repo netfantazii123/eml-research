@@ -1,0 +1,551 @@
+{
+ "task": "tetris",
+ "variant": "eml_mixed_fixed",
+ "spec": {
+  "basis": "eml",
+  "oracle": true,
+  "mixed": {
+   "lam": 0.5,
+   "anneal": null
+  }
+ },
+ "smoke": false,
+ "ga_seed": 29,
+ "basis": "eml",
+ "profile": "garbage",
+ "params": {
+  "generations": 600,
+  "population": 600,
+  "depth_penalty": "medium",
+  "max_depth": 7,
+  "var_bonus": 0.03,
+  "game_generations": 40,
+  "game_population": 60,
+  "no_oracle": false
+ },
+ "dataset": "seed_study/data/tetris_garbage.npz",
+ "val_lines": 469.875,
+ "val_std": 70.45046385328386,
+ "test_lines": 375.76666666666665,
+ "test_std": 113.60539185034865,
+ "test_per_game": [
+  296,
+  429,
+  345,
+  338,
+  288,
+  240,
+  360,
+  237,
+  248,
+  534,
+  150,
+  405,
+  572,
+  516,
+  353,
+  438,
+  395,
+  435,
+  247,
+  453,
+  623,
+  455,
+  488,
+  257,
+  333,
+  265,
+  429,
+  273,
+  380,
+  491
+ ],
+ "test_seeds": [
+  5000,
+  5001,
+  5002,
+  5003,
+  5004,
+  5005,
+  5006,
+  5007,
+  5008,
+  5009,
+  5010,
+  5011,
+  5012,
+  5013,
+  5014,
+  5015,
+  5016,
+  5017,
+  5018,
+  5019,
+  5020,
+  5021,
+  5022,
+  5023,
+  5024,
+  5025,
+  5026,
+  5027,
+  5028,
+  5029
+ ],
+ "test_steps": [
+  671,
+  947,
+  774,
+  760,
+  655,
+  555,
+  804,
+  549,
+  571,
+  1150,
+  364,
+  895,
+  1224,
+  1115,
+  788,
+  962,
+  876,
+  958,
+  574,
+  990,
+  1308,
+  997,
+  1059,
+  591,
+  750,
+  607,
+  948,
+  627,
+  846,
+  1068
+ ],
+ "test_n_capped": 0,
+ "max_placements": 100000,
+ "size": 29,
+ "depth": 6,
+ "nvars": 7,
+ "static": {
+  "nodes": 29,
+  "depth": 6,
+  "n_ops": 14,
+  "ops": {
+   "eml": 14
+  },
+  "n_leaves": 15,
+  "n_const": 5,
+  "n_vars_unique": 7,
+  "n_exp": 14,
+  "n_log": 14,
+  "n_transcendental": 28,
+  "n_eml": 14,
+  "n_arith": 70,
+  "est_code_bytes": 524,
+  "est_stack_floats": 7,
+  "est_stack_bytes": 28
+ },
+ "formula": "eml(eml(eml(eml(eml(eml(-1.592, next_S), eml(row_trans, next_T)), eml(-1.092, -0.319)), 1.634), eml(max_h, next_O)), eml(eml(bumpiness, eml(1.929, eml(eml(next_T, row_trans), next_S))), holes))",
+ "tree": {
+  "kind": "op",
+  "op": "eml",
+  "children": [
+   {
+    "kind": "op",
+    "op": "eml",
+    "children": [
+     {
+      "kind": "op",
+      "op": "eml",
+      "children": [
+       {
+        "kind": "op",
+        "op": "eml",
+        "children": [
+         {
+          "kind": "op",
+          "op": "eml",
+          "children": [
+           {
+            "kind": "op",
+            "op": "eml",
+            "children": [
+             {
+              "kind": "const",
+              "value": -1.5920772149197142
+             },
+             {
+              "kind": "var",
+              "var_idx": 22
+             }
+            ]
+           },
+           {
+            "kind": "op",
+            "op": "eml",
+            "children": [
+             {
+              "kind": "var",
+              "var_idx": 15
+             },
+             {
+              "kind": "var",
+              "var_idx": 21
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "op",
+          "op": "eml",
+          "children": [
+           {
+            "kind": "const",
+            "value": -1.0924496538901272
+           },
+           {
+            "kind": "const",
+            "value": -0.3186281634482091
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "const",
+        "value": 1.6339398073428244
+       }
+      ]
+     },
+     {
+      "kind": "op",
+      "op": "eml",
+      "children": [
+       {
+        "kind": "var",
+        "var_idx": 13
+       },
+       {
+        "kind": "var",
+        "var_idx": 20
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "op",
+    "op": "eml",
+    "children": [
+     {
+      "kind": "op",
+      "op": "eml",
+      "children": [
+       {
+        "kind": "var",
+        "var_idx": 11
+       },
+       {
+        "kind": "op",
+        "op": "eml",
+        "children": [
+         {
+          "kind": "const",
+          "value": 1.9289877659502954
+         },
+         {
+          "kind": "op",
+          "op": "eml",
+          "children": [
+           {
+            "kind": "op",
+            "op": "eml",
+            "children": [
+             {
+              "kind": "var",
+              "var_idx": 21
+             },
+             {
+              "kind": "var",
+              "var_idx": 15
+             }
+            ]
+           },
+           {
+            "kind": "var",
+            "var_idx": 22
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "var",
+      "var_idx": 10
+     }
+    ]
+   }
+  ]
+ },
+ "fit_sec": 1363.9880907535553,
+ "resumed": false,
+ "game_tree_kept": true,
+ "data_val_lines": 0.75,
+ "data_tree": {
+  "kind": "op",
+  "op": "eml",
+  "children": [
+   {
+    "kind": "var",
+    "var_idx": 17
+   },
+   {
+    "kind": "op",
+    "op": "eml",
+    "children": [
+     {
+      "kind": "op",
+      "op": "eml",
+      "children": [
+       {
+        "kind": "var",
+        "var_idx": 17
+       },
+       {
+        "kind": "op",
+        "op": "eml",
+        "children": [
+         {
+          "kind": "var",
+          "var_idx": 22
+         },
+         {
+          "kind": "op",
+          "op": "eml",
+          "children": [
+           {
+            "kind": "op",
+            "op": "eml",
+            "children": [
+             {
+              "kind": "var",
+              "var_idx": 22
+             },
+             {
+              "kind": "const",
+              "value": 0.09261258076834489
+             }
+            ]
+           },
+           {
+            "kind": "op",
+            "op": "eml",
+            "children": [
+             {
+              "kind": "var",
+              "var_idx": 18
+             },
+             {
+              "kind": "op",
+              "op": "eml",
+              "children": [
+               {
+                "kind": "var",
+                "var_idx": 0
+               },
+               {
+                "kind": "var",
+                "var_idx": 8
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "op",
+      "op": "eml",
+      "children": [
+       {
+        "kind": "var",
+        "var_idx": 17
+       },
+       {
+        "kind": "op",
+        "op": "eml",
+        "children": [
+         {
+          "kind": "var",
+          "var_idx": 17
+         },
+         {
+          "kind": "op",
+          "op": "eml",
+          "children": [
+           {
+            "kind": "var",
+            "var_idx": 22
+           },
+           {
+            "kind": "op",
+            "op": "eml",
+            "children": [
+             {
+              "kind": "op",
+              "op": "eml",
+              "children": [
+               {
+                "kind": "var",
+                "var_idx": 22
+               },
+               {
+                "kind": "const",
+                "value": 0.09261258076834489
+               }
+              ]
+             },
+             {
+              "kind": "op",
+              "op": "eml",
+              "children": [
+               {
+                "kind": "var",
+                "var_idx": 15
+               },
+               {
+                "kind": "const",
+                "value": -0.10357804988815555
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "game_generations_run": 40,
+ "game_history": [
+  0.6729482519003487,
+  0.7352536397238627,
+  0.6653504929970337,
+  0.8561587887903387,
+  1.1776184532279508,
+  1.3923331416395714,
+  2.1247470754413254,
+  2.1346408390042737,
+  3.008065978289453,
+  3.1559355970400516,
+  3.4024749686040026,
+  2.7574025040612042,
+  3.1054011357855384,
+  3.091273967249858,
+  2.805451940162055,
+  3.38838351593393,
+  2.8323967489475277,
+  2.820680839102578,
+  3.3028789877832097,
+  2.7264153076070476,
+  3.079541642397745,
+  3.141316185957695,
+  3.0279454926161042,
+  2.895184461623155,
+  3.1354321655988344,
+  2.9914835432134264,
+  3.528554719967363,
+  2.963815067129681,
+  3.4928645972342034,
+  3.385526553886837,
+  3.131957238159838,
+  3.351457642437067,
+  3.371472437263301,
+  3.1721082191158003,
+  3.1185209069081026,
+  3.0228453823921906,
+  3.0426383156508123,
+  3.0642732416398175,
+  3.2578297372320892,
+  3.3632794342084895
+ ],
+ "game_val_history": [
+  4896.375,
+  4896.375,
+  5670.625,
+  10740.25,
+  13241.625,
+  21165.875,
+  16061.625,
+  24234.5,
+  29593.25,
+  33314.25,
+  41655.875,
+  36212.375,
+  30854.375,
+  29593.25,
+  33433.875,
+  26894.625,
+  27261.125,
+  34201.625,
+  41899.75,
+  40845.625,
+  39006.625,
+  39006.625,
+  24883.625,
+  40845.625,
+  30335.375,
+  40845.625,
+  40880.75,
+  40880.75,
+  48011.375,
+  36445.0,
+  29027.25,
+  36272.25,
+  36272.25,
+  40845.625,
+  38114.0,
+  39568.25,
+  35189.25,
+  35463.75,
+  33050.375,
+  43536.75
+ ],
+ "game_val_lines": 469.875,
+ "train_episodes": 7200,
+ "train_episodes_per_generation": 180,
+ "const_accept": [
+  0,
+  0
+ ],
+ "tune_evals": 0,
+ "mixed_norm": [
+  21.75,
+  16975.875
+ ],
+ "fid_groups": 2000,
+ "fidelity_final": 0.6265,
+ "code_root": "/home/user/eml-research",
+ "provenance": {
+  "commit": "e822c6f",
+  "dirty": true,
+  "branch": "claude/project-thread-w5s95q",
+  "config_hash": "602cd5be3b85",
+  "timestamp": "2027-01-01 02:10:32"
+ }
+}

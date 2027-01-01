@@ -106,9 +106,10 @@ def group_fidelity_fn(X, T, groups, max_groups=2000, seed=0):
                 v = np.asarray(tree.evaluate_batch(X), dtype=np.float64)
             v = np.where(np.isfinite(v), v, -np.inf)
             P = np.where(mask, v[np.maximum(idx, 0)], -np.inf)
-            memo[k] = float(np.mean(P.argmax(1) == t_arg))
+            val = float(np.mean(P.argmax(1) == t_arg))
             if len(memo) > 50_000:
                 memo.clear()
+            memo[k] = val
         return memo[k]
     fid.n_groups = G
     return fid
@@ -133,9 +134,10 @@ def binary_fidelity_fn(X, T, max_rows=2000, seed=0, threshold=0.5):
             with np.errstate(all='ignore'):
                 v = np.asarray(tree.evaluate_batch(X), dtype=np.float64)
             act = np.where(np.isfinite(v), v > threshold, False)
-            memo[k] = float(np.mean(act == t_act))
+            val = float(np.mean(act == t_act))
             if len(memo) > 50_000:
                 memo.clear()
+            memo[k] = val
         return memo[k]
     fid.n_groups = len(X)
     return fid

@@ -44,3 +44,18 @@ def test_const_mixed_kill_and_resume(tmp_path):
     assert res['resumed']
     for k in ('key', 'history', 'val_history', 'val', 'state'):
         assert res[k] == ref[k], k
+
+
+def test_fidelity_memo_survives_clear():
+    """Regression: the memo was cleared AFTER storing, then read -> KeyError."""
+    import sys as _s
+    _s.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    import numpy as _np
+    import common
+    from emlcore import make_basis
+    from emlcore.node import Node
+    b = make_basis('classic', 2)
+    X = _np.random.default_rng(0).normal(size=(50, 2))
+    fid = common.binary_fidelity_fn(X, _np.random.default_rng(1).random(50))
+    for i in range(50_010):
+        fid(Node.const(b, float(i)))
