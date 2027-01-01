@@ -42,7 +42,9 @@ def test_base_reproduces_game_phase():
 
 @pytest.mark.parametrize('kw', [{}, {'islands': 3, 'migrate_every': 2},
                                 {'segments': 2, 'patience': 0},
-                                {'restart_stale': 1, 'patience': 0}])
+                                {'restart_stale': 1, 'patience': 0},
+                                {'islands': 2, 'val_all': True, 'budget': 150,
+                                 'patience': 0}])
 def test_kill_resume_identical(tmp_path, kw):
     task, basis = _setup()
     full = ga.run(MediumProblem(task), basis, None, _small(**kw))
@@ -62,4 +64,4 @@ def test_kill_resume_identical(tmp_path, kw):
 def test_equal_train_budget():
     for name, v in ga.VARIANTS.items():
         assert v['population'] * v['games'] == 240, name
-        assert v['generations'] == 40, name
+        assert v['generations'] == 40 or v['budget'], name

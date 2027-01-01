@@ -66,7 +66,8 @@ class Variant(dict):
 
     DEFAULTS = dict(population=60, generations=40, games=4, elitism=6,
                     islands=1, migrate_every=0, migrants=2, segments=1,
-                    restart_stale=0, patience=15, seed_intensity=0.7)
+                    restart_stale=0, patience=15, seed_intensity=0.7,
+                    val_all=False, budget=0)
 
     def __init__(self, **kw):
         bad = set(kw) - set(self.DEFAULTS)
@@ -95,6 +96,11 @@ VARIANTS = {
     # less fitness noise: pop 30 x 8 games (same episodes per generation)
     'g8':        Variant(population=30, games=8, elitism=3, patience=0),
     # islands + less noise
+    # isolated islands, but EVERY island's champion is re-scored on VAL (not
+    # only the overall train champion); VAL episodes count against the same
+    # total budget as base_full (10 100 episodes), so it gets fewer generations
+    'isl4_iso_v': Variant(islands=4, migrate_every=0, patience=0, val_all=True,
+                          budget=10_100, generations=60),
     'isl4_g8':   Variant(population=30, games=8, elitism=3, islands=4,
                          migrate_every=5, patience=0),
 }
@@ -134,7 +140,8 @@ def run(problem, basis, seed_tree, variant: Variant, *, ckpt_path=None,
     st = None
     if ckpt_path and os.path.exists(ckpt_path):
         st = read_json(ckpt_path)
-        if st.get('variant') != dict(V) or st.get('version') != CKPT_VERSION:
+        saved = {**Variant.DEFAULTS, **st.get('variant', {})}   # older ckpts lack new keys
+        if saved != dict(V) or st.get('version') != CKPT_VERSION:
             raise RuntimeError(f'checkpoint {ckpt_path} is for another variant')
     if st is not None:
         isl = [[Node.from_dict(d, basis) for d in pop] for pop in st['islands']]
@@ -185,6 +192,9 @@ def run(problem, basis, seed_tree, variant: Variant, *, ckpt_path=None,
             'np_rng': _np_legacy_state()})
 
     for gen in range(gen0, G):
+        if V['budget'] and tr_ep + va_ep + sum(len(p) for p in isl) * games > V['budget']:
+            save(gen, done=True)
+            break
         seeds = problem.train_seeds(gen, games)
         allp = [t for pop in isl for t in pop]
         f = np.asarray(problem.score_population(allp, seeds), dtype=np.float64)
@@ -198,9 +208,14 @@ def run(problem, basis, seed_tree, variant: Variant, *, ckpt_path=None,
             fits.append([float(fi[j]) for j in order])
         # generation champion: best TRAIN score over all islands (the islands
         # play the same TRAIN seeds, so their scores are comparable)
-        ci = int(np.argmax([fl[0] for fl in fits]))
-        champ = isl[ci][0]
-        v = val(champ)
+        if V['val_all']:
+            vals = [val(pop[0]) for pop in isl]
+            ci = int(np.argmax(vals))
+            champ, v = isl[ci][0], vals[ci]
+        else:
+            ci = int(np.argmax([fl[0] for fl in fits]))
+            champ = isl[ci][0]
+            v = val(champ)
         hist.append({'gen': gen, 'train': fits[ci][0], 'val': v,
                      'island': ci})
         if verbose:
@@ -228,7 +243,9 @@ def run(problem, basis, seed_tree, variant: Variant, *, ckpt_path=None,
                 raise SystemExit(f'stopped after gen {gen}')
             continue
         span = (seg_len if V['segments'] > 1 else
-                (G - seg_start if V['restart_stale'] else G))
+                (G - seg_start if V['restart_stale'] else
+                 (min(G, V['budget'] // (V['population'] * games))
+                  if V['budget'] else G)))
         lg = gen - seg_start
         intensity = max(0.15, 1.0 - lg / (span * 0.8))
         fresh = None
