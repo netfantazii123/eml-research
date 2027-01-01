@@ -22,7 +22,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ORDER = ['base', 'base_full', 'isl2', 'isl4', 'isl4_iso', 'rst2', 'rst4',
-         'rst_stale', 'g8', 'isl4_g8']
+         'rst_stale', 'g8', 'isl4_g8', 'isl4_iso_v']
 
 
 def load():

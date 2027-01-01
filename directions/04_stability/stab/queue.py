@@ -46,25 +46,35 @@ _alive = pid_alive
 
 
 def _try_lock(lock):
+    """Non-blocking OS lock held for the job's whole lifetime: the OS drops it
+    when the holder dies (kill, power cut), so there is no stale-lock
+    guessing and no read-then-remove race (that race started jobs 2-3 times on
+    Windows). Returns the open handle, or None if another worker holds it."""
     os.makedirs(os.path.dirname(lock), exist_ok=True)
-    if os.path.exists(lock):
-        try:
-            with open(lock) as f:
-                d = json.load(f)
-        except Exception:
-            d = {'host': HOST, 'pid': -1, 't': 0}
-        if d['host'] == HOST and (_alive(d['pid']) or _alive(d.get('child', -1))):
-            return False
-        if d['host'] != HOST and time.time() - d['t'] < 6 * 3600:
-            return False
-        os.remove(lock)
+    f = open(lock, 'a+')
     try:
-        fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
-    except FileExistsError:
-        return False
-    with os.fdopen(fd, 'w') as f:
-        json.dump({'pid': os.getpid(), 'host': HOST, 't': time.time()}, f)
-    return True
+        if os.name == 'nt':
+            import msvcrt
+            f.seek(0)
+            msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        f.close()
+        return None
+    return f
+
+
+def _release(f):
+    try:
+        if os.name == 'nt':
+            import msvcrt
+            f.seek(0)
+            msvcrt.locking(f.fileno(), msvcrt.LK_UNLCK, 1)
+    except OSError:
+        pass
+    f.close()
 
 
 def _cmd(line):
@@ -90,15 +100,23 @@ def worker(path, wid):
             if nf >= 3:
                 continue
             lock = os.path.join(q, 'locks', str(n))
-            if not _try_lock(lock):
+            lk = _try_lock(lock)
+            if lk is None:
+                continue
+            # finished by another worker while we were looking?
+            if os.path.exists(os.path.join(q, 'done', str(n))):
+                _release(lk)
                 continue
             ran = True
             with open(os.path.join(logs, f'{n}.log'), 'a') as log:
                 log.write(f'\n=== {time.ctime()} {HOST} w{wid}: {line}\n')
                 log.flush()
+                # POSIX: the child shares the lock, so it stays held if this
+                # worker is killed while the child runs on.
+                kw = {} if os.name == 'nt' else {'pass_fds': (lk.fileno(),)}
                 ch = subprocess.Popen(_cmd(line), cwd=HERE, stdout=log,
-                                      stderr=subprocess.STDOUT)
-                with open(lock, 'w') as f:
+                                      stderr=subprocess.STDOUT, **kw)
+                with open(lock + '.info', 'w') as f:
                     json.dump({'pid': os.getpid(), 'child': ch.pid,
                                'host': HOST, 't': time.time()}, f)
                 rc = ch.wait()
@@ -108,7 +126,7 @@ def worker(path, wid):
                 open(os.path.join(q, 'done', str(n)), 'w').write(time.ctime())
             else:
                 open(fails, 'w').write(str(nf + 1))
-            os.remove(lock)
+            _release(lk)
             break                       # re-read the jobs file (it may grow)
         if not ran:
             return
@@ -118,7 +136,16 @@ def status(path):
     q = _qdir(path)
     jobs = _jobs(path)
     d = sum(os.path.exists(os.path.join(q, 'done', str(n))) for n in range(len(jobs)))
-    r = len(os.listdir(os.path.join(q, 'locks'))) if os.path.isdir(os.path.join(q, 'locks')) else 0
+    r = 0
+    ld = os.path.join(q, 'locks')
+    for n in (os.listdir(ld) if os.path.isdir(ld) else []):
+        if n.endswith('.info'):
+            continue
+        h = _try_lock(os.path.join(ld, n))
+        if h is None:
+            r += 1
+        else:
+            _release(h)
     fl = os.listdir(os.path.join(q, 'fail')) if os.path.isdir(os.path.join(q, 'fail')) else []
     print(f'{path}: {d}/{len(jobs)} done, {r} running, failed {sorted(fl)}')
 
