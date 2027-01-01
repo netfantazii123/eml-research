@@ -1,0 +1,320 @@
+{
+  "task": "flappy",
+  "ga_seed": 8,
+  "penalty": "medium",
+  "profile": "ramp",
+  "basis": "hybrid",
+  "p_eml_prior": 0.125,
+  "no_oracle": false,
+  "oracle": "flappy_bird_with_ai/models/ramp_ga.pt",
+  "budget": {
+    "population": 500,
+    "generations": 500,
+    "patience": 100,
+    "dataset_episodes": 500
+  },
+  "dataset_size": 2694234,
+  "val_score": 46.5,
+  "test_score": 45.6,
+  "test_std": 5.92248782767559,
+  "test_per_game": [
+    46,
+    54,
+    44,
+    39,
+    37,
+    47,
+    55,
+    43,
+    41,
+    38,
+    50,
+    49,
+    41,
+    35,
+    39,
+    56,
+    37,
+    55,
+    41,
+    47,
+    43,
+    41,
+    46,
+    47,
+    48,
+    52,
+    52,
+    46,
+    49,
+    50
+  ],
+  "test_seeds": [
+    5000,
+    5001,
+    5002,
+    5003,
+    5004,
+    5005,
+    5006,
+    5007,
+    5008,
+    5009,
+    5010,
+    5011,
+    5012,
+    5013,
+    5014,
+    5015,
+    5016,
+    5017,
+    5018,
+    5019,
+    5020,
+    5021,
+    5022,
+    5023,
+    5024,
+    5025,
+    5026,
+    5027,
+    5028,
+    5029
+  ],
+  "size": 40,
+  "depth": 5,
+  "nvars": 4,
+  "formula": "((eml(tanh(eml(y, gap)), -0.420) / (((y - gap) + (y / 1.193)) - gap)) - (eml((eml(-0.420, vel) / (dx - 0.470)), tanh(exp(-0.700))) * (eml(-0.420, (gap * 2.328)) / (y / (dx - vel)))))",
+  "tree": {
+    "kind": "op",
+    "op": "sub",
+    "children": [
+      {
+        "kind": "op",
+        "op": "div",
+        "children": [
+          {
+            "kind": "op",
+            "op": "eml",
+            "children": [
+              {
+                "kind": "op",
+                "op": "tanh",
+                "children": [
+                  {
+                    "kind": "op",
+                    "op": "eml",
+                    "children": [
+                      {
+                        "kind": "var",
+                        "var_idx": 0
+                      },
+                      {
+                        "kind": "var",
+                        "var_idx": 3
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "const",
+                "value": -0.420441498303775
+              }
+            ]
+          },
+          {
+            "kind": "op",
+            "op": "sub",
+            "children": [
+              {
+                "kind": "op",
+                "op": "add",
+                "children": [
+                  {
+                    "kind": "op",
+                    "op": "sub",
+                    "children": [
+                      {
+                        "kind": "var",
+                        "var_idx": 0
+                      },
+                      {
+                        "kind": "var",
+                        "var_idx": 3
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "op",
+                    "op": "div",
+                    "children": [
+                      {
+                        "kind": "var",
+                        "var_idx": 0
+                      },
+                      {
+                        "kind": "const",
+                        "value": 1.193167146398463
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "var",
+                "var_idx": 3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "op",
+        "op": "mul",
+        "children": [
+          {
+            "kind": "op",
+            "op": "eml",
+            "children": [
+              {
+                "kind": "op",
+                "op": "div",
+                "children": [
+                  {
+                    "kind": "op",
+                    "op": "eml",
+                    "children": [
+                      {
+                        "kind": "const",
+                        "value": -0.420441498303775
+                      },
+                      {
+                        "kind": "var",
+                        "var_idx": 1
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "op",
+                    "op": "sub",
+                    "children": [
+                      {
+                        "kind": "var",
+                        "var_idx": 2
+                      },
+                      {
+                        "kind": "const",
+                        "value": 0.46992066944688293
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "op",
+                "op": "tanh",
+                "children": [
+                  {
+                    "kind": "op",
+                    "op": "exp",
+                    "children": [
+                      {
+                        "kind": "const",
+                        "value": -0.6998664404355881
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "op",
+            "op": "div",
+            "children": [
+              {
+                "kind": "op",
+                "op": "eml",
+                "children": [
+                  {
+                    "kind": "const",
+                    "value": -0.420441498303775
+                  },
+                  {
+                    "kind": "op",
+                    "op": "mul",
+                    "children": [
+                      {
+                        "kind": "var",
+                        "var_idx": 3
+                      },
+                      {
+                        "kind": "const",
+                        "value": 2.3283409389661434
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "op",
+                "op": "div",
+                "children": [
+                  {
+                    "kind": "var",
+                    "var_idx": 0
+                  },
+                  {
+                    "kind": "op",
+                    "op": "sub",
+                    "children": [
+                      {
+                        "kind": "var",
+                        "var_idx": 2
+                      },
+                      {
+                        "kind": "var",
+                        "var_idx": 1
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "static": {
+    "nodes": 40,
+    "depth": 5,
+    "n_ops": 21,
+    "ops": {
+      "sub": 5,
+      "div": 5,
+      "eml": 5,
+      "tanh": 2,
+      "add": 1,
+      "mul": 2,
+      "exp": 1
+    },
+    "n_leaves": 19,
+    "n_const": 7,
+    "n_vars_unique": 4,
+    "n_exp": 6,
+    "n_log": 5,
+    "n_transcendental": 13,
+    "n_eml": 5,
+    "n_arith": 55,
+    "est_code_bytes": 352,
+    "est_stack_floats": 6,
+    "est_stack_bytes": 24
+  },
+  "stop_reason": "",
+  "generations_run": 500,
+  "resumed_from_gen": 0,
+  "fit_sec": 12014.986599132997,
+  "wall_sec_this_process": 12016.490177154541
+}
