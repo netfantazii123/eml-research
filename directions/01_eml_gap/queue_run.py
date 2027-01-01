@@ -7,9 +7,10 @@ Each line of the job file is the argument list of one command, e.g.
     medium eml_const dock 3
     tetris eml_const 20
 A job is done when its result file exists (the job script writes it
-atomically at the very end). A job in progress holds a lock file whose mtime
-the worker refreshes every 30 s; a lock older than 5 minutes belongs to a dead
-worker (power cut, container restart) and is taken over. Interrupted jobs
+atomically at the very end). A job in progress holds an OS lock (flock / msvcrt.locking) on
+locks/<job>.lock for its whole lifetime; the OS releases it when the worker
+dies (power cut, kill, container restart), so the job is free again at once,
+and two queue processes on one machine never run the same job. Interrupted jobs
 resume from their own per-generation checkpoint, so re-running this command is
 all a restart needs. Works the same on Linux and Windows.
 """
@@ -18,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import re
 import subprocess
 import sys
 import threading
@@ -27,7 +29,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 LOCKS = os.path.join(HERE, 'locks')
 LOGS = os.path.join(HERE, 'logs')
-STALE = 300
 
 
 def job_cmd(parts):
@@ -42,26 +43,45 @@ def job_cmd(parts):
         return ([sys.executable, os.path.join(HERE, f'run_{kind}.py'),
                  '--variant', v, '--seed', s],
                 os.path.join(HERE, 'results', kind, v, f'seed_{s}.json'))
+    if kind == 'selftest':          # for tests: append pid, wait, write result
+        out = parts[2]
+        code = (f"import os,time; open({out!r}+'.runs','a').write(str(os.getpid())+'\\n');"
+                f"time.sleep(float({parts[1]!r})); open({out!r},'w').write('ok')")
+        return [sys.executable, '-c', code], out
     raise ValueError(f'unknown job kind {kind!r}')
 
 
-def try_lock(name):
-    path = os.path.join(LOCKS, name + '.lock')
-    os.makedirs(LOCKS, exist_ok=True)
-    if os.path.exists(path):
-        try:
-            if time.time() - os.path.getmtime(path) < STALE:
-                return None
-            os.remove(path)                       # dead worker's lock
-        except FileNotFoundError:
-            pass
+def _os_lock(fd):
+    """Non-blocking exclusive OS lock on an open file; held until close.
+    The OS drops it when the process dies (power cut, kill), so a dead
+    worker's job is free again at once and two live workers can never hold
+    the same job: no mtime heuristics, no remove-then-create race."""
     try:
-        fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
-    except FileExistsError:
+        if os.name == 'nt':
+            import msvcrt
+            os.lseek(fd, 0, 0)
+            msvcrt.locking(fd, msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        return True
+    except OSError:
+        return False
+
+
+def try_lock(name):
+    """Returns an open fd holding the job's lock, or None if another live
+    worker (in any process on this machine) holds it."""
+    safe = re.sub(r'[^A-Za-z0-9_.-]', '_', name)[-120:]
+    path = os.path.join(LOCKS, safe + '.lock')
+    os.makedirs(LOCKS, exist_ok=True)
+    fd = os.open(path, os.O_CREAT | os.O_RDWR)
+    if not _os_lock(fd):
+        os.close(fd)
         return None
+    os.ftruncate(fd, 0)
     os.write(fd, f'{os.getpid()} {time.time()}\n'.encode())
-    os.close(fd)
-    return path
+    return fd
 
 
 def worker(jobs, lock, stats):
@@ -82,25 +102,14 @@ def worker(jobs, lock, stats):
                 return
         parts, cmd, out, name, lk = pick
         os.makedirs(LOGS, exist_ok=True)
-        with open(os.path.join(LOGS, name + '.log'), 'a') as log:
+        with open(os.path.join(LOGS, re.sub(r'[^A-Za-z0-9_.-]', '_', name)[-120:] + '.log'), 'a') as log:
             log.write(f'--- start {time.ctime()}\n')
             log.flush()
             proc = subprocess.Popen(cmd, cwd=ROOT, stdout=log,
                                     stderr=subprocess.STDOUT)
-            while True:
-                try:
-                    proc.wait(timeout=30)
-                    break
-                except subprocess.TimeoutExpired:
-                    try:
-                        os.utime(lk)
-                    except FileNotFoundError:
-                        pass
+            proc.wait()
             log.write(f'--- exit {proc.returncode} {time.ctime()}\n')
-        try:
-            os.remove(lk)
-        except FileNotFoundError:
-            pass
+        os.close(lk)                          # releases the OS lock
         status = 'ok' if os.path.exists(out) else f'FAIL rc={proc.returncode}'
         print(f'{time.strftime("%H:%M:%S")} {name}: {status}', flush=True)
 
