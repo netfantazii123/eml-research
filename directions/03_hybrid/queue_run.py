@@ -160,8 +160,10 @@ def main(argv=None):
         skipped = []
         while len(running) < a.P and pending:
             job = pending.pop(0)
+            # A cap only holds while other work is waiting for the slot.
             full = [pre for pre, n in caps.items() if job['id'].startswith(pre)
-                    and sum(j['id'].startswith(pre) for j, _ in running) >= n]
+                    and sum(j['id'].startswith(pre) for j, _ in running) >= n
+                    and any(not q['id'].startswith(pre) for q in pending)]
             if full:
                 skipped.append(job)
                 continue
